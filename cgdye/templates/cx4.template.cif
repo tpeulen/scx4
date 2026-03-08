@@ -1,0 +1,123 @@
+data_cx4_template
+_cgdye_template.name cx4
+#
+# Features:
+#   ring_core  – md_fixed: the 4 cyclohexane-like rings (C25-C48 + H57-H64)
+#                Frozen during MD to prevent ring puckering.
+#   flex       – MD-movable: SO3 heads, bridge CH2, upper junctions, bottom oxygens
+#                Released so the cage can breathe (inter-ring angles/torsions vary).
+#
+# "Flattening" = the bridge C21-C24 and junction C45-C48 atoms are free, so the
+# dihedral angles across the bridges can change, tilting the rings relative to each
+# other (cone <-> partial-cone <-> alternate), while each ring stays internally rigid.
+#
+loop_
+_cgdye_feature.feature_id
+_cgdye_feature.feature_type
+_cgdye_feature.rb
+_cgdye_feature.md_fixed
+_cgdye_feature.region_color
+ring_core  dof  NO  YES  .
+flex       dof  NO  NO   .
+#
+# Ring core atoms: the 4 six-membered ring bodies (C25-C48) + their CH hydrogens.
+# These are frozen during MD so each ring stays internally rigid (chair geometry).
+#
+loop_
+_cgdye_feature_atom.feature_id
+_cgdye_feature_atom.atom_name
+_cgdye_feature_atom.occurrence
+ring_core C25 1
+ring_core C26 1
+ring_core C27 1
+ring_core C28 1
+ring_core C29 1
+ring_core C30 1
+ring_core C31 1
+ring_core C32 1
+ring_core C33 1
+ring_core C34 1
+ring_core C35 1
+ring_core C36 1
+ring_core C37 1
+ring_core C38 1
+ring_core C39 1
+ring_core C40 1
+ring_core C41 1
+ring_core C42 1
+ring_core C43 1
+ring_core C44 1
+ring_core C45 1
+ring_core C46 1
+ring_core C47 1
+ring_core C48 1
+ring_core H57 1
+ring_core H58 1
+ring_core H59 1
+ring_core H60 1
+ring_core H61 1
+ring_core H62 1
+ring_core H63 1
+ring_core H64 1
+#
+# Flex atoms: released during MD so inter-ring geometry can change.
+#   Bridge CH2 (C21-C24, H49-H56): connect adjacent rings; their torsions
+#     determine the cone/alternate conformation of the cage.
+#   Bottom ether O (O5-O8, H65-H68): close the cage at the bottom.
+#   SO3 heads (S1-S4, O9-O20): flexible sulfonyl arms at the top.
+#
+loop_
+_cgdye_feature_atom.feature_id
+_cgdye_feature_atom.atom_name
+_cgdye_feature_atom.occurrence
+flex C21 1
+flex C22 1
+flex C23 1
+flex C24 1
+flex H49 1
+flex H50 1
+flex H51 1
+flex H52 1
+flex H53 1
+flex H54 1
+flex H55 1
+flex H56 1
+flex O5  1
+flex O6  1
+flex O7  1
+flex O8  1
+flex H65 1
+flex H66 1
+flex H67 1
+flex H68 1
+flex S1  1
+flex S2  1
+flex S3  1
+flex S4  1
+flex O9  1
+flex O10 1
+flex O11 1
+flex O12 1
+flex O13 1
+flex O14 1
+flex O15 1
+flex O16 1
+flex O17 1
+flex O18 1
+flex O19 1
+flex O20 1
+
+#
+# Impropers: flat (SO3 symmetry plane) and orient (C-S-O orientation) centers.
+#
+loop_
+_cgdye_improper.center_atom
+_cgdye_improper.type
+S1 flat
+S2 flat
+S3 flat
+S4 flat
+S1 orient
+S2 orient
+S3 orient
+S4 orient

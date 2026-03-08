@@ -1,0 +1,7 @@
+output/
+archieve/
+__pycache__/
+.ruff_cache/
+.snakemake/
+*.log
+.DS_Store
