@@ -1,4 +1,4 @@
-name: cx4-imp
+name: imp-env
 channels:
   - salilab
   - conda-forge
@@ -12,4 +12,6 @@ dependencies:
   - numpy
   - matplotlib
   - pyyaml
-  - python-ihm
+  - pip
+  - pip:
+      - python-ihm
