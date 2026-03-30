@@ -1,13 +1,13 @@
 {
   "active": true,
-  "iteration": 2,
+  "iteration": 1,
   "minIterations": 1,
   "maxIterations": 0,
   "completionPromise": "COMPLETE",
-  "tasksMode": false,
+  "tasksMode": true,
   "taskPromise": "READY_FOR_NEXT_TASK",
   "prompt": "in /Users/tpeulen/dev/imp you find IMP, in /Users/tpeulen/dev/FRETpredict rotamer approach, in current dir imp with some sampling, make a IMP rotamer implementation, use mmcif, flex and ffs as in cgdye, no need to rotamer but a cg rep of dyes on protein should be created similar to fretpredict",
-  "startedAt": "2026-03-30T16:41:27.287Z",
+  "startedAt": "2026-03-30T16:45:14.130Z",
   "model": "",
   "agent": "opencode"
 }
