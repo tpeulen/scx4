@@ -3,6 +3,11 @@ archieve/
 __pycache__/
 .ruff_cache/
 .snakemake/
+.pytest_cache
 *.log
 .DS_Store
 thirdparty/
+results
+# pixi environments
+.pixi
+*.egg-info
