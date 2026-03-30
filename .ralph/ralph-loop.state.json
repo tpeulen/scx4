@@ -7,7 +7,7 @@
   "tasksMode": false,
   "taskPromise": "READY_FOR_NEXT_TASK",
   "prompt": "in /Users/tpeulen/dev/imp you find IMP, in /Users/tpeulen/dev/FRETpredict rotamer approach, in current dir imp with some sampling, make a IMP rotamer implementation, use mmcif, flex and ffs as in cgdye, no need to rotamer but a cg rep of dyes on protein should be created similar to fretpredict",
-  "startedAt": "2026-03-30T17:19:10.618Z",
+  "startedAt": "2026-03-30T17:24:08.578Z",
   "model": "",
   "agent": "opencode"
 }

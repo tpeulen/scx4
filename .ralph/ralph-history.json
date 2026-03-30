@@ -2,9 +2,9 @@
   "iterations": [
     {
       "iteration": 1,
-      "startedAt": "2026-03-30T17:19:10.669Z",
-      "endedAt": "2026-03-30T17:21:08.744Z",
-      "durationMs": 118028,
+      "startedAt": "2026-03-30T17:24:08.641Z",
+      "endedAt": "2026-03-30T17:25:18.588Z",
+      "durationMs": 69900,
       "agent": "opencode",
       "model": "",
       "toolsUsed": {},
@@ -16,7 +16,7 @@
       ]
     }
   ],
-  "totalDurationMs": 118028,
+  "totalDurationMs": 69900,
   "struggleIndicators": {
     "repeatedErrors": {
       "\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call.": 1
