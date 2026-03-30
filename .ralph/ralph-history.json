@@ -2,9 +2,9 @@
   "iterations": [
     {
       "iteration": 1,
-      "startedAt": "2026-03-30T17:24:08.641Z",
-      "endedAt": "2026-03-30T17:25:18.588Z",
-      "durationMs": 69900,
+      "startedAt": "2026-03-30T18:10:59.073Z",
+      "endedAt": "2026-03-30T18:11:41.695Z",
+      "durationMs": 42564,
       "agent": "opencode",
       "model": "",
       "toolsUsed": {},
@@ -12,62 +12,16 @@
       "exitCode": 0,
       "completionDetected": false,
       "errors": [
-        "\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call."
-      ]
-    },
-    {
-      "iteration": 2,
-      "startedAt": "2026-03-30T17:25:19.687Z",
-      "endedAt": "2026-03-30T17:25:45.946Z",
-      "durationMs": 26213,
-      "agent": "opencode",
-      "model": "",
-      "toolsUsed": {},
-      "filesModified": [],
-      "exitCode": 0,
-      "completionDetected": false,
-      "errors": [
-        "\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call."
-      ]
-    },
-    {
-      "iteration": 3,
-      "startedAt": "2026-03-30T17:56:55.955Z",
-      "endedAt": "2026-03-30T17:58:34.055Z",
-      "durationMs": 98047,
-      "agent": "opencode",
-      "model": "",
-      "toolsUsed": {},
-      "filesModified": [],
-      "exitCode": 0,
-      "completionDetected": false,
-      "errors": [
-        "\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call."
-      ]
-    },
-    {
-      "iteration": 4,
-      "startedAt": "2026-03-30T17:58:35.176Z",
-      "endedAt": "2026-03-30T17:59:00.644Z",
-      "durationMs": 25415,
-      "agent": "opencode",
-      "model": "",
-      "toolsUsed": {},
-      "filesModified": [],
-      "exitCode": 0,
-      "completionDetected": false,
-      "errors": [
-        "\u001b[91m\u001b[1mError: \u001b[0m\"Model is unloaded.\""
+        "\u001b[91m\u001b[1mError: \u001b[0m\"Model unloaded.\""
       ]
     }
   ],
-  "totalDurationMs": 219575,
+  "totalDurationMs": 42564,
   "struggleIndicators": {
     "repeatedErrors": {
-      "\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call.": 3,
-      "\u001b[91m\u001b[1mError: \u001b[0m\"Model is unloaded.\"": 1
+      "\u001b[91m\u001b[1mError: \u001b[0m\"Model unloaded.\"": 1
     },
-    "noProgressIterations": 4,
-    "shortIterations": 1
+    "noProgressIterations": 1,
+    "shortIterations": 0
   }
 }
