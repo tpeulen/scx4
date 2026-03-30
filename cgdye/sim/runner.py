@@ -1201,6 +1201,7 @@ def _run(
     go_cutoff,
     log_every_frames,
     n_restarts,
+    convergence_threshold=None,
 ):
     model = IMP.Model()
     if mobile_group is None:
@@ -1245,7 +1246,28 @@ def _run(
         go_fixed_k,
         go_cutoff,
     )
+
+    com_pull_restraint = None
+    if com_pull_k > 0:
+        fixed_ids = (
+            _group_ids(system, f"{fixed_component}_all")
+            if f"{fixed_component}_all" in system.get("groups", {})
+            else []
+        )
+        mobile_ids = _group_ids(system, mobile_group)
+        fixed_ps = [site_particles[sid] for sid in fixed_ids if sid in site_particles]
+        mobile_ps = [site_particles[sid] for sid in mobile_ids if sid in site_particles]
+        if fixed_ps and mobile_ps:
+            c1 = IMP.atom.CenterOfMass.setup_particle(IMP.Particle(model), fixed_ps)
+            c2 = IMP.atom.CenterOfMass.setup_particle(IMP.Particle(model), mobile_ps)
+            com_pull_restraint = IMP.core.DistanceRestraint(
+                model, IMP.core.Harmonic(0.0, com_pull_k), c1, c2
+            )
+            com_pull_restraint.set_name("com_pull")
+
     all_restraints = restraints + nmr_restraints + go_restraints
+    if com_pull_restraint:
+        all_restraints.append(com_pull_restraint)
 
     for r in all_restraints:
         IMP.pmi.tools.add_restraint_to_model(model, r)
@@ -1450,6 +1472,7 @@ def _run(
             init_trials,
             init_seed,
             fixed_component,
+            convergence_threshold=convergence_threshold,
         )
     else:
         _run_simple_md(
@@ -1498,9 +1521,12 @@ def _run_multi_restart(
     init_trials,
     init_seed,
     host_component,
+    convergence_threshold=None,
 ):
     """Run multiple independent restarts of the hybrid MC/MD simulation and collect final states."""
     print(f"Running {n_restarts} independent restarts for multi_restart mode.")
+    if convergence_threshold:
+        print(f"Convergence threshold: {convergence_threshold:.2f}")
     os.makedirs(out_dir, exist_ok=True)
 
     # Collective RMF for final frames
@@ -1520,6 +1546,9 @@ def _run_multi_restart(
         IMP.atom.get_velocity(p) if p.has_attribute(vk[0]) else IMP.algebra.Vector3D(0, 0, 0)
         for p in all_ps
     ]
+
+    nmr_scores_history = []
+    converged = False
 
     with open(stat_path, "w") as fstats:
         fstats.write("frame\tscore\tnmr_score\tkinetic_energy\n")
@@ -1584,7 +1613,7 @@ def _run_multi_restart(
 
             # Short hybrid run
             n_blocks = max(1, md_steps // max(1, md_steps_per_block))
-            for _ in range(n_blocks):
+            for b in range(n_blocks):
                 _rb_mc_step(
                     rb_particles_per_group,
                     mc_sf,
@@ -1594,6 +1623,12 @@ def _run_multi_restart(
                     math.radians(rb_max_rot_deg),
                 )
                 md.optimize(md_steps_per_block)
+                if (b + 1) % 10 == 0:
+                    IMP.rmf.save_frame(final_rh, f"restart_{i}_block_{b}")
+                    if (b + 1) % 50 == 0:
+                        score = full_sf.evaluate(False)
+                        nmr_score = nmr_sf.evaluate(False) if nmr_sf else 0.0
+                        print(f"    [Restart {i+1} Block {b+1}/{n_blocks}] score={score:.2f} nmr={nmr_score:.2f}", flush=True)
 
             # Save final frame to collective RMF
             score = full_sf.evaluate(False)
@@ -1604,9 +1639,20 @@ def _run_multi_restart(
             fstats.write(f"{i}\t{score:.6f}\t{nmr_score:.6f}\t{ke:.6f}\n")
             fstats.flush()
             
+            nmr_scores_history.append(nmr_score)
+            
             if (i+1) % 100 == 0 or i == 0:
                 print(f"  [Restart {i+1}/{n_restarts}] score={score:.2f} nmr={nmr_score:.2f} KE={ke:.2f}", flush=True)
 
+            if convergence_threshold and len(nmr_scores_history) >= 10:
+                recent_avg = sum(nmr_scores_history[-10:]) / 10.0
+                if recent_avg < convergence_threshold:
+                    print(f"Converged at restart {i+1} (average NMR score {recent_avg:.2f} < {convergence_threshold:.2f})")
+                    converged = True
+                    break
+
+    if converged:
+        print(f"Simulation stopped early due to convergence.")
     print(f"Meta-sampling complete. Final frames saved to {final_rmf_path}")
 
 
@@ -1722,6 +1768,7 @@ def _parse_paths(system_cif, systems_dir):
     help="Progress print frequency in written frames.",
 )
 @click.option("--n-restarts", type=int, default=1, show_default=True, help="Number of independent restarts (for multi_restart mode).")
+@click.option("--convergence-threshold", type=float, default=None, show_default=True, help="Stop multi_restart if average NMR score falls below this value.")
 def main(
     system_cif,
     systems_dir,
@@ -1753,6 +1800,7 @@ def main(
     go_cutoff,
     log_every_frames,
     n_restarts,
+    convergence_threshold,
 ):
     IMP.setup_from_argv([os.path.basename(__file__)], "IMP FF mmCIF MD (hybrid)")
     IMP.set_check_level(IMP.NONE)
@@ -1798,6 +1846,7 @@ def main(
             go_cutoff,
             log_every_frames,
             n_restarts=n_restarts,
+            convergence_threshold=convergence_threshold,
         )
 
 

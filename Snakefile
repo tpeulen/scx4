@@ -1,4 +1,4 @@
-configfile: "config.yaml"
+configfile: "inputs/config.yaml"
 
 SYSTEM = config.get("system", {})
 COMPONENTS = SYSTEM.get("components", [])
@@ -163,6 +163,11 @@ rule sample_ligand_run:
         ),
         com_pull_k=lambda wc: float(SAMPLING.get("com_pull_k", 0.0)),
         n_restarts=lambda wc: int(SAMPLING.get("n_restarts", 1)),
+        convergence_flag=lambda wc: (
+            f"--convergence-threshold {SAMPLING.get('convergence_threshold')}"
+            if SAMPLING.get("convergence_threshold")
+            else ""
+        ),
         seed=lambda wc: SEED_BASE + RUNS.index(wc.run) * SEED_STRIDE + MOBILE_NAMES.index(wc.ligand),
     shell:
         (
@@ -195,7 +200,8 @@ rule sample_ligand_run:
             "--go-cutoff {params.go_cutoff} "
             "--friction-ps {params.friction_ps} "
             "--temperature-k {params.temperature_k} "
-            "--n-restarts {params.n_restarts}"
+            "--n-restarts {params.n_restarts} "
+            "{params.convergence_flag}"
         )
 
 

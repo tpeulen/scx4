@@ -30,8 +30,16 @@ def _render_bar(done, total, width=36):
     default="Snakefile",
     show_default=True,
 )
-def main(jobs, rerun_incomplete, snakefile):
+@click.option(
+    "--configfile",
+    type=click.Path(path_type=str),
+    default=None,
+    help="Explicit Snakemake config file path.",
+)
+def main(jobs, rerun_incomplete, snakefile, configfile):
     cmd = ["snakemake", "-j", str(jobs), "--snakefile", snakefile]
+    if configfile:
+        cmd.extend(["--configfile", configfile])
     if rerun_incomplete:
         cmd.append("--rerun-incomplete")
 
