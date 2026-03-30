@@ -1,0 +1,32 @@
+[workspace]
+authors = ["Thomas-Otavio Peulen <thomas.peulen@tu-dortmund.de>"]
+channels = ["conda-forge", "salilab"]
+description = "Add a short description here"
+name = "imp-env"
+platforms = ["osx-arm64", "linux-64"]
+version = "0.1.0"
+
+[tasks]
+restore-nmr = "python scripts/build_nmr_cif.py"
+build-system = "python scripts/build_site_system_cif.py --component name=CX4,mol2=inputs/structures/cx4.mol2,template=cgdye/templates/cx4.template.cif,role=fixed --component name=atto655,mol2=inputs/structures/atto655.mol2,template=cgdye/templates/atto655.template.cif,role=mobile --output-cif output/systems/cx4_atto655.system.cif"
+sim = "snakemake --configfile inputs/config.yaml -j 8 output/meta/analysis/combined/atto655/proj_top_linker.png"
+sim-progress = "python scripts/run_snakemake_with_progress.py --jobs 8 --configfile inputs/config.yaml"
+unlock = "snakemake --configfile inputs/config.yaml --unlock"
+clean-meta = "rm -rf output/meta/*"
+full-run = "pixi run unlock && pixi run clean-meta && pixi run restore-nmr && pixi run build-system && pixi run sim-progress"
+test = "PYTHONPATH=. pytest tests/"
+
+[dependencies]
+python = "3.12.*"
+imp = "*"
+rmf = "*"
+click = "*"
+numpy = "*"
+matplotlib = "*"
+pyyaml = "*"
+pip = "*"
+pytest = "*"
+
+[pypi-dependencies]
+ihm = "*"
+snakemake = "*"
