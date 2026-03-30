@@ -44,14 +44,30 @@
       "errors": [
         "\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call."
       ]
+    },
+    {
+      "iteration": 4,
+      "startedAt": "2026-03-30T17:58:35.176Z",
+      "endedAt": "2026-03-30T17:59:00.644Z",
+      "durationMs": 25415,
+      "agent": "opencode",
+      "model": "",
+      "toolsUsed": {},
+      "filesModified": [],
+      "exitCode": 0,
+      "completionDetected": false,
+      "errors": [
+        "\u001b[91m\u001b[1mError: \u001b[0m\"Model is unloaded.\""
+      ]
     }
   ],
-  "totalDurationMs": 194160,
+  "totalDurationMs": 219575,
   "struggleIndicators": {
     "repeatedErrors": {
-      "\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call.": 3
+      "\u001b[91m\u001b[1mError: \u001b[0mThe user rejected permission to use this specific tool call.": 3,
+      "\u001b[91m\u001b[1mError: \u001b[0m\"Model is unloaded.\"": 1
     },
-    "noProgressIterations": 3,
-    "shortIterations": 0
+    "noProgressIterations": 4,
+    "shortIterations": 1
   }
 }
