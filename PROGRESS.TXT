@@ -1,43 +1,39 @@
 [TASK-ID] STATUS | DATE | SUMMARY
 [0.1] DONE  | 2026-03-30 | Created PROGRESS.TXT
-[0.2] TODO  |            | Convert A48_C1R.pdb to mmCIF
-[0.3] TODO  |            | Define dye template CIF format
-[0.4] TODO  |            | Write dye template I/O
-[0.5] TODO  |            | Create dye registry CIF
-[0.6] TODO  |            | Migrate all FRETpredict dye PDBs
-[0.7] TODO  |            | Write tests for Phase 0
-[1.1] TODO  |            | Backbone frame computation
-[1.2] TODO  |            | Attachment site resolver
-[1.3] TODO  |            | Dye placement on protein
-[1.4] TODO  |            | Multi-dye attachment
-[1.5] TODO  |            | Write tests for Phase 1
-[2.1] TODO  |            | Dye topology builder
-[2.2] TODO  |            | LJ parameter encoding in mmCIF
-[2.3] TODO  |            | Combined protein+dye system CIF
-[2.4] TODO  |            | IMP restraint builder for dye
-[2.5] TODO  |            | LJ pair scoring in IMP
-[2.6] TODO  |            | Exclusion list for dye
-[2.7] TODO  |            | Write tests for Phase 2
-[3.1] TODO  |            | RRT tree data structure
-[3.2] TODO  |            | Configuration space definition
-[3.3] TODO  |            | Distance metric
-[3.4] TODO  |            | Collision checker
-[3.5] TODO  |            | RRT grow step
-[3.6] TODO  |            | RRT main loop
-[3.7] TODO  |            | RRT CLI
-[3.8] TODO  |            | Write tests for Phase 3
-[4.1] TODO  |            | Refactor Langevin from runner.py
-[4.2] TODO  |            | Dye-specific Langevin config
-[4.3] TODO  |            | Langevin CLI
-[4.4] TODO  |            | Write tests for Phase 4
-[5.1] TODO  |            | Conformation clustering
-[5.2] TODO  |            | Boltzmann scoring
-[5.3] TODO  |            | Rotamer library CIF writer
-[5.4] TODO  |            | Rotamer library CIF reader
-[5.5] TODO  |            | Generate all libraries CLI
-[5.6] TODO  |            | Write tests for Phase 5
-[6.1] TODO  |            | End-to-end pipeline test
-[6.2] TODO  |            | Cross-validation with FRETpredict
-[6.3] TODO  |            | Snakemake workflow update
-[6.4] TODO  |            | Documentation update
-[6.5] TODO  |            | Update agents.md
+[0.2] DONE  | 2026-03-30 | Convert reference PDB to mmCIF structure file
+[0.3] DONE  | 2026-03-30 | Define dye template CIF format with features/impropers
+[0.4] DONE  | 2026-03-31 | Write dye template I/O
+[0.5] DONE  | 2026-03-30 | Create dye registry CIF
+[0.6] DONE  | 2026-03-31 | Rotamer library I/O (RMF-based)
+[0.7] DONE  | 2026-03-31 | Phase 0 tests (all pass)
+[1.1] DONE  | 2026-03-31 | Backbone frame computation
+[1.2] DONE  | 2026-03-31 | Attachment site resolver
+[1.3] DONE  | 2026-03-31 | Dye placement on protein
+[1.4] DONE  | 2026-03-31 | Multi-dye attachment
+[1.5] DONE  | 2026-03-31 | Phase 1 tests (all pass)
+[1.6] DONE  | 2026-03-31 | Optional label-site side-chain stripping
+[2.1] DONE  | 2026-03-31 | Dye topology builder
+[2.2] DONE  | 2026-03-31 | LJ parameter encoding in mmCIF
+[2.3] DONE  | 2026-03-31 | Combined protein+dye system builder
+[2.4] DONE  | 2026-03-31 | IMP dye restraint builder
+[2.5] DONE  | 2026-03-31 | LJ pair scoring utilities
+[2.6] DONE  | 2026-03-31 | Exclusion list generation
+[2.7] DONE  | 2026-03-31 | Phase 2 tests added
+[2.8] DONE  | 2026-03-31 | Stage 2 correctness benchmark vs reference
+[3.1] DONE  | 2026-03-31 | IMP-native RRT tree data structure
+[3.9] DONE  | 2026-03-31 | hGBP1 site481 RRT with custom DOFsSampler
+[3.10] DONE | 2026-03-31 | Protein coarse-graining + interaction sphere
+[3.12] DONE | 2026-03-31 | Rotamer approach (reference-backed)
+[3.13] DONE | 2026-03-31 | Rotamer RMF annotation
+[4.1] DONE  | 2026-03-31 | Langevin script replacement (Internal-DOF stochastic walk)
+[4.4] DONE  | 2026-03-31 | Langevin integration test
+[5.1] DONE  | 2026-03-31 | Conformation clustering
+[5.2] DONE  | 2026-03-31 | Boltzmann scoring
+[5.3] DONE  | 2026-03-31 | RMF Rotamer library writer
+[5.4] DONE  | 2026-03-31 | RMF Rotamer library reader
+[5.5] DONE  | 2026-03-31 | Generate all libraries CLI
+[6.1] DONE  | 2026-03-31 | Transition matrix tracking during sampling
+[6.2] DONE  | 2026-03-31 | RMF-based kinetic storage
+[6.3] DONE  | 2026-03-31 | Kinetic trajectory reconstruction utility
+[6.4] DONE  | 2026-03-31 | Reconstruction CLI
+[6.8] DONE  | 2026-03-31 | IMP speed benchmark

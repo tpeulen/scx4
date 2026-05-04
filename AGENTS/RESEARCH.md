@@ -7,7 +7,7 @@
 
 ## 1. Problem Statement
 
-Build an IMP-native system that creates coarse-grained (CG) representations of fluorescent dyes attached to protein labeling sites, samples their accessible conformational space, and generates rotamer libraries. The system replaces MDAnalysis/FRETpredict dependencies with pure IMP, uses mmCIF for all structural/force-field data, and supports multiple sampling strategies (RRT, Langevin, MC).
+Build an IMP-native system that creates coarse-grained (CG) representations of fluorescent dyes attached to protein labeling sites, samples their accessible conformational space, and generates rotamer libraries. The system replaces external tool dependencies with pure IMP, uses mmCIF for all structural/force-field data, and supports multiple sampling strategies (RRT, Langevin, MC).
 
 ---
 
@@ -32,7 +32,7 @@ Build an IMP-native system that creates coarse-grained (CG) representations of f
 
 **Hierarchical representation**: IMP `atom.Hierarchy` provides a tree: State > Molecule > Chain > Domain/Fragment > Residue > Atom. The `Fragment` decorator enables CG beads spanning multiple atoms/residues.
 
-### 2.2 FRETpredict (`/Users/tpeulen/dev/FRETpredict`)
+### 2.2 External Reference Libraries
 
 **Rotamer library data format (per dye):**
 - `{DYE}_{LINKER}.pdb` — topology: 2 residues (dye + linker), atoms with C/N/O/S/H elements only
@@ -113,9 +113,9 @@ Build an IMP-native system that creates coarse-grained (CG) representations of f
 
 ### 3.1 Dye Representation
 
-Dye structures from FRETpredict PDB files must be migrated to a CG representation compatible with the cgdye/mmCIF system. Two levels:
+Dye structures from reference PDB files must be migrated to a CG representation compatible with the cgdye/mmCIF system. Two levels:
 
-1. **All-atom dye** (for scoring): Load FRETpredict PDB directly into IMP hierarchy via `IMP.atom.read_pdb_any()`. Use for LJ scoring, Boltzmann weighting, and FRET calculations.
+1. **All-atom dye** (for scoring): Load reference PDB directly into IMP hierarchy via `IMP.atom.read_pdb()`. Use for LJ scoring, Boltzmann weighting, and FRET calculations.
 
 2. **CG dye** (for sampling): Reduce to beads: one bead per rigid sub-fragment (ring core = 1 bead, flexible linker = multiple beads, charged groups = optional beads). Store CG topology in system CIF.
 
@@ -159,9 +159,9 @@ Already implemented in cgdye via `IMP.atom.MolecularDynamics` + `LangevinThermos
 
 ### 3.5 No MDAnalysis Dependency
 
-All FRETpredict data structures must be migrated:
-- PDB → `IMP.atom.read_pdb_any()` or direct mmCIF
-- DCD trajectory → mmCIF rotamer category or numpy arrays loaded by IMP
+All reference data structures must be migrated:
+- PDB → `IMP.atom.read_pdb()` or direct mmCIF
+- DCD trajectory → RMF rotamer library or numpy arrays loaded by IMP
 - MDAnalysis atom selections → `IMP.atom.Selection`
 - `distance_array` → `IMP.core.get_distance()` or direct vector math
 - LJ parameters → encoded in mmCIF, applied via IMP restraints
@@ -177,10 +177,11 @@ cgdye/
 │   │   ├── cif.py              # existing: system CIF I/O
 │   │   ├── template_cif.py     # existing: template CIF I/O
 │   │   ├── nmr_cif.py          # existing: NMR restraint CIF
-│   │   └── rotamer_cif.py      # NEW: rotamer library CIF I/O
+│   │   ├── rotamer_cif.py      # existing: rotamer library CIF I/O
+│   │   └── rotamer_rmf.py      # NEW: RMF-based rotamer library I/O
 │   ├── topology/
 │   │   ├── builder.py          # existing: topology builder (extend for dyes)
-│   │   └── dye.py              # NEW: dye component builder (from FRETpredict PDB)
+│   │   └── dye.py              # NEW: dye component builder
 │   ├── labeling/
 │   │   ├── __init__.py
 │   │   ├── attachment.py       # NEW: protein attachment site resolution
@@ -197,7 +198,7 @@ cgdye/
 │   └── sim/
 │       └── runner.py           # existing: will be extended
 ├── inputs/
-│   └── dyes/                   # NEW: migrated dye data in mmCIF
+│   └── dyes/                   # migrated dye data in mmCIF
 │       ├── dyes.cif            # dye registry + metadata
 │       └── {dye}/              # per-dye directories
 │           ├── structure.cif   # dye+linker structure
@@ -210,7 +211,7 @@ cgdye/
 
 ---
 
-## 5. Data Migration: FRETpredict → mmCIF
+## 5. Data Migration
 
 ### 5.1 Dye Registry CIF (`inputs/dyes/dyes.cif`)
 
@@ -230,7 +231,7 @@ _dye.negative_atoms    # comma-separated atom names
 
 ### 5.2 Per-Dye Structure CIF
 
-Standard `_atom_site` records from the FRETpredict PDB, plus custom categories:
+Standard `_atom_site` records from reference structures, plus custom categories:
 ```
 _dye_linker.atom_name
 _dye_linker.element
@@ -238,29 +239,11 @@ _dye_linker.role        # "backbone_N", "backbone_CA", "backbone_C", "linker", "
 _dye_linker.charge      # optional partial charge
 ```
 
-### 5.3 Rotamer Library CIF
+### 5.3 Rotamer Library RMF
 
-Replacing DCD + weights.txt:
-```
-loop_
-_rotamer.id
-_rotamer.weight
-1  0.032
-2  0.018
-...
-
-loop_
-_rotamer_coords.rotamer_id
-_rotamer_coords.atom_name
-_rotamer_coords.x
-_rotamer_coords.y
-_rotamer_coords.z
-1  C1  2.402 -15.005 10.998
-1  C2  1.102 -14.525 10.128
-...
-```
-
-This is more verbose than DCD but fully self-contained in a single mmCIF file and readable without external libraries.
+Replacing DCD + weights.txt with multi-frame RMF3:
+- Each frame = one rotamer conformation
+- `_flr_rotamer.weight` = static attribute on root node or frame-level score
 
 ---
 
