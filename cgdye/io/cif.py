@@ -232,6 +232,7 @@ def read_ff_system(path):
         "dihedrals": [],
         "impropers": [],
         "nonbonded": {"enabled": True, "k": 5.0, "cutoff_A": 6.0},
+        "lj_types": {},
         "sampling": {
             "temperature_K": 300.0,
             "friction_ps": 10.0,
@@ -485,6 +486,15 @@ def read_ff_system(path):
                 "k": _as_float(k_kcal_mol, self),
             }
 
+    class LjTypeH(_BaseHandler):
+        def __call__(self, type_id, element, rmin_half_A, epsilon_kcal_mol):
+            tid = _as_str(type_id, self)
+            system["lj_types"][tid] = {
+                "element": _as_str(element, self),
+                "rmin_half": _as_float(rmin_half_A, self),
+                "epsilon": _as_float(epsilon_kcal_mol, self),
+            }
+
     class BondH(_BaseHandler):
         def __call__(
             self,
@@ -599,6 +609,7 @@ def read_ff_system(path):
         "_ff_angle_type": AngleTypeH(),
         "_ff_torsion_type": TorsionTypeH(),
         "_ff_improper_type": ImproperTypeH(),
+        "_ff_lj_type": LjTypeH(),
         "_ff_bond": BondH(),
         "_ff_angle": AngleH(),
         "_ff_torsion": TorsionH(),
@@ -690,6 +701,27 @@ def write_ff_system(path, system):
                     pdb_path=spec.get("pdb"),
                     role=spec.get("role"),
                 )
+
+        if "probes" in system:
+            with w.loop("_flr_probe_list", ["probe_id", "chromophore_name", "probe_origin", "probe_link_type"]) as l:
+                for p in system["probes"]:
+                    l.write(
+                        probe_id=p["id"],
+                        chromophore_name=p["name"],
+                        probe_origin=p.get("origin", "extrinsic"),
+                        probe_link_type=p.get("link_type", "covalent")
+                    )
+
+        if "labeling_sites" in system:
+            with w.loop("_flr_poly_probe_position", ["id", "entity_id", "seq_id", "comp_id", "atom_id"]) as l:
+                for s in system["labeling_sites"]:
+                    l.write(
+                        id=s["id"],
+                        entity_id=s["entity_id"],
+                        seq_id=s["seq_id"],
+                        comp_id=s["comp_id"],
+                        atom_id=s.get("atom_id", "CA")
+                    )
 
         atom_site_rows = []
         asym_ord = 0
@@ -909,6 +941,19 @@ def write_ff_system(path, system):
                     phase_rad=t["phase_rad"],
                     k_kcal_mol=t["k"],
                 )
+
+        if system.get("lj_types"):
+            with w.loop(
+                "_ff_lj_type",
+                ["type_id", "element", "rmin_half_A", "epsilon_kcal_mol"],
+            ) as l:
+                for tid, t in system["lj_types"].items():
+                    l.write(
+                        type_id=tid,
+                        element=t["element"],
+                        rmin_half_A=t["rmin_half"],
+                        epsilon_kcal_mol=t["epsilon"],
+                    )
 
         def _no(sid):
             return site_id_to_no[sid]

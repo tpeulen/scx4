@@ -1,0 +1,734 @@
+Objavro.codecnullavro.schemaÇ∏{
+    "type": "record",
+    "name": "Frame",
+    "fields": [
+        {
+            "name": "info",
+            "type": [
+                {
+                    "type": "record",
+                    "name": "FrameInfo",
+                    "fields": [
+                        {
+                            "name": "id",
+                            "type": "int"
+                        },
+                        {
+                            "name": "name",
+                            "type": "string"
+                        },
+                        {
+                            "name": "type",
+                            "type": "int"
+                        },
+                        {
+                            "name": "parents",
+                            "type": {
+                                "type": "array",
+                                "items": "int"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "record",
+                    "name": "FileInfo",
+                    "fields": [
+                        {
+                            "name": "description",
+                            "type": "string"
+                        },
+                        {
+                            "name": "producer",
+                            "type": "string"
+                        },
+                        {
+                            "name": "categories",
+                            "type": {
+                                "type": "array",
+                                "items": {
+                                    "type": "record",
+                                    "name": "Label",
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": "int"
+                                        },
+                                        {
+                                            "name": "name",
+                                            "type": "string"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "node_types",
+                            "type": {
+                                "type": "array",
+                                "items": "Label"
+                            }
+                        },
+                        {
+                            "name": "frame_types",
+                            "type": {
+                                "type": "array",
+                                "items": "Label"
+                            }
+                        },
+                        {
+                            "name": "node_sets",
+                            "type": {
+                                "type": "array",
+                                "items": {
+                                    "type": "record",
+                                    "name": "NodeSet",
+                                    "fields": [
+                                        {
+                                            "name": "id",
+                                            "type": "int"
+                                        },
+                                        {
+                                            "name": "nodes",
+                                            "type": {
+                                                "type": "array",
+                                                "items": "int"
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "nodes",
+            "type": {
+                "type": "array",
+                "items": {
+                    "type": "record",
+                    "name": "Node",
+                    "fields": [
+                        {
+                            "name": "id",
+                            "type": "int"
+                        },
+                        {
+                            "name": "name",
+                            "type": "string"
+                        },
+                        {
+                            "name": "type",
+                            "type": "int"
+                        },
+                        {
+                            "name": "parents",
+                            "type": {
+                                "type": "array",
+                                "items": "int"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "keys",
+            "type": {
+                "type": "array",
+                "items": {
+                    "type": "record",
+                    "name": "KeyInfo",
+                    "fields": [
+                        {
+                            "name": "id",
+                            "type": "int"
+                        },
+                        {
+                            "name": "name",
+                            "type": "string"
+                        },
+                        {
+                            "name": "category",
+                            "type": "int"
+                        },
+                        {
+                            "name": "type",
+                            "type": {
+                                "type": "enum",
+                                "name": "Type",
+                                "symbols": [
+                                    "INT",
+                                    "FLOAT",
+                                    "STRING",
+                                    "INTS",
+                                    "FLOATS",
+                                    "STRINGS",
+                                    "VECTOR3",
+                                    "VECTOR4",
+                                    "VECTOR3S"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "data",
+            "type": {
+                "type": "record",
+                "name": "TypeDatas",
+                "fields": [
+                    {
+                        "name": "int_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "IntNodeData",
+                                "fields": [
+                                    {
+                                        "name": "key",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "IntValue",
+                                                "fields": [
+                                                    {
+                                                        "name": "id",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": "int"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "float_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "FloatNodeData",
+                                "fields": [
+                                    {
+                                        "name": "key",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "FloatValue",
+                                                "fields": [
+                                                    {
+                                                        "name": "id",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": "float"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "string_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "StringNodeData",
+                                "fields": [
+                                    {
+                                        "name": "key",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "StringValue",
+                                                "fields": [
+                                                    {
+                                                        "name": "id",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": "string"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "vector3_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "Vector3NodeData",
+                                "fields": [
+                                    {
+                                        "name": "key",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "Vector3Value",
+                                                "fields": [
+                                                    {
+                                                        "name": "id",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": {
+                                                            "type": "record",
+                                                            "name": "Vector3",
+                                                            "fields": [
+                                                                {
+                                                                    "name": "x",
+                                                                    "type": "float"
+                                                                },
+                                                                {
+                                                                    "name": "y",
+                                                                    "type": "float"
+                                                                },
+                                                                {
+                                                                    "name": "z",
+                                                                    "type": "float"
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "vector4_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "Vector4NodeData",
+                                "fields": [
+                                    {
+                                        "name": "key",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "Vector4Value",
+                                                "fields": [
+                                                    {
+                                                        "name": "id",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": {
+                                                            "type": "record",
+                                                            "name": "Vector4",
+                                                            "fields": [
+                                                                {
+                                                                    "name": "w",
+                                                                    "type": "float"
+                                                                },
+                                                                {
+                                                                    "name": "x",
+                                                                    "type": "float"
+                                                                },
+                                                                {
+                                                                    "name": "y",
+                                                                    "type": "float"
+                                                                },
+                                                                {
+                                                                    "name": "z",
+                                                                    "type": "float"
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "ints_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "IntsNodeData",
+                                "fields": [
+                                    {
+                                        "name": "key",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "IntsValue",
+                                                "fields": [
+                                                    {
+                                                        "name": "key",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": {
+                                                            "type": "array",
+                                                            "items": "int"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "floats_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "FloatsNodeData",
+                                "fields": [
+                                    {
+                                        "name": "id",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "FloatsValue",
+                                                "fields": [
+                                                    {
+                                                        "name": "id",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": {
+                                                            "type": "array",
+                                                            "items": "float"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "strings_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "StringsNodeData",
+                                "fields": [
+                                    {
+                                        "name": "id",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "StringsValue",
+                                                "fields": [
+                                                    {
+                                                        "name": "id",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": {
+                                                            "type": "array",
+                                                            "items": "string"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "vector3s_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "Vector3sNodeData",
+                                "fields": [
+                                    {
+                                        "name": "key",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "Vector3sValue",
+                                                "fields": [
+                                                    {
+                                                        "name": "id",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": {
+                                                            "type": "array",
+                                                            "items": "Vector3"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "name": "vector4s_data",
+                        "type": {
+                            "type": "array",
+                            "items": {
+                                "type": "record",
+                                "name": "Vector4sNodeData",
+                                "fields": [
+                                    {
+                                        "name": "key",
+                                        "type": "int"
+                                    },
+                                    {
+                                        "name": "values",
+                                        "type": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "record",
+                                                "name": "Vector4sValue",
+                                                "fields": [
+                                                    {
+                                                        "name": "id",
+                                                        "type": "int"
+                                                    },
+                                                    {
+                                                        "name": "value",
+                                                        "type": {
+                                                            "type": "array",
+                                                            "items": "Vector4"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}
+ ﬁwv”IÕVÉÚOb¨Gæ¬Å IMP 2.23.0IMP
+alias alternativeskinetic
+physicsprovenance
+scoresequence
+shape    ﬁ root  rotamers  A 1 C1 
+C6 C5 C4 C3 C15 C14 N1 H2 C20 H3 H4  H5 "H27 $C21 &H6 (H7 *H8 ,C22 .H9 0H10 2H11 4H12 6C7 8C8 :C9 <O91 >C10 @C13 BC12 DC11 FH13 HC16 JC17 LN2 NH1 PC18 RH20 TH21 VH22 XH28 ZC19 \H17 ^H18 `H19 bC23 dH14 fH15 hH16 jS1 lO5 nO6 pO7 rC24 tC25 vC26 xC27 zC28 |C29 ~H26 ÄH25 ÇC99 ÑO8 ÜH24 àH23 äS2 åO92 éO3 êO4 íC2 îCA ñHA òC öO úC6 ûH10 †H11 ¢S1 §C7 ¶C8 ®H12 ™C9 ¨O3 ÆN3 ∞C10 ≤O4 ¥C11 ∂H13 ∏H14 ∫C12 ºH15 æH16 ¿C13 ¬H17 ƒH18 ∆C14 »H19  H20 ÃC15 ŒH21 –H22 “N99 ‘H23 ÷N ÿH ⁄HX2 ‹HX3  l  filter threshold"cluster precision&explicit resolutionmass
+radius
+
+*diffusion coefficient
+weight 0structure residue offset sampling frames &sampling iterations "sampling replicas combined runs 
+combined frames filter frames cluster members external frame aliased element
+ residue index sequence offset copy index &first residue index $last residue index  state index "reference $molecule &bonded 0
+ (bonded 1
+ * rigid body index  $structure filenamestructure chainsampling methodfilter methodcluster density
+script filenamesoftware name software version"software locationresidue typechain idsequence"uniprot accessionlabel asym idchain typetype name 
+types 
+roots residue indexes"transition_matrix coordinates
+rgb colorvariances
+translation
+ rotation
+     ÷  Ä?
+  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?   Ä?"  Ä?$  Ä?&  Ä?(  Ä?*  Ä?,  Ä?.  Ä?0  Ä?2  Ä?4  Ä?6  Ä?8  Ä?:  Ä?<  Ä?>  Ä?@  Ä?B  Ä?D  Ä?F  Ä?H  Ä?J  Ä?L  Ä?N  Ä?P  Ä?R  Ä?T  Ä?V  Ä?X  Ä?Z  Ä?\  Ä?^  Ä?`  Ä?b  Ä?d  Ä?f  Ä?h  Ä?j  Ä?l  Ä?n  Ä?p  Ä?r  Ä?t  Ä?v  Ä?x  Ä?z  Ä?|  Ä?~  Ä?Ä  Ä?Ç  Ä?Ñ  Ä?Ü  Ä?à  Ä?ä  Ä?å  Ä?é  Ä?ê  Ä?í  Ä?î  Ä?ñ  Ä?ò  Ä?ö  Ä?ú  Ä?û  Ä?†  Ä?¢  Ä?§  Ä?¶  Ä?®  Ä?™  Ä?¨  Ä?Æ  Ä?∞  Ä?≤  Ä?¥  Ä?∂  Ä?∏  Ä?∫  Ä?º  Ä?æ  Ä?¿  Ä?¬  Ä?ƒ  Ä?∆  Ä?»  Ä?   Ä?Ã  Ä?Œ  Ä?–  Ä?“  Ä?‘  Ä?÷  Ä?ÿ  Ä?⁄  Ä?‹  Ä? ÷  Ä?
+  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?  Ä?   Ä?"  Ä?$  Ä?&  Ä?(  Ä?*  Ä?,  Ä?.  Ä?0  Ä?2  Ä?4  Ä?6  Ä?8  Ä?:  Ä?<  Ä?>  Ä?@  Ä?B  Ä?D  Ä?F  Ä?H  Ä?J  Ä?L  Ä?N  Ä?P  Ä?R  Ä?T  Ä?V  Ä?X  Ä?Z  Ä?\  Ä?^  Ä?`  Ä?b  Ä?d  Ä?f  Ä?h  Ä?j  Ä?l  Ä?n  Ä?p  Ä?r  Ä?t  Ä?v  Ä?x  Ä?z  Ä?|  Ä?~  Ä?Ä  Ä?Ç  Ä?Ñ  Ä?Ü  Ä?à  Ä?ä  Ä?å  Ä?é  Ä?ê  Ä?í  Ä?î  Ä?ñ  Ä?ò  Ä?ö  Ä?ú  Ä?û  Ä?†  Ä?¢  Ä?§  Ä?¶  Ä?®  Ä?™  Ä?¨  Ä?Æ  Ä?∞  Ä?≤  Ä?¥  Ä?∂  Ä?∏  Ä?∫  Ä?º  Ä?æ  Ä?¿  Ä?¬  Ä?ƒ  Ä?∆  Ä?»  Ä?   Ä?Ã  Ä?Œ  Ä?–  Ä?“  Ä?‘  Ä?÷  Ä?ÿ  Ä?⁄  Ä?‹  Ä?  DYE A        UnknownChainType           1     ÔÔà<    ÷8ÆA¡>†ı¿…siA
+éP8¡LI¡,fZAîD6¡¡JEAv®?¡øﬁ¿#œ=AÍ˚H¡¿Í¬¿∫MA€S¡Å#ó¿ˆıJAœ≥[¡ã¿òaAb›S¡¥ÙÆ¿B¯mAﬁ€T¡ì!≥¿‡ ~A$˛s¡ûâå¿òˇcA∞z¡:¢´¿Ë_Aƒ>v¡œÑ¿§˚tA 0#z¡rb¿c„ZA"^∫U¡+_Z¿˙∂gA$:¬a¡Mâí¿‘m7A&E¿o¡§àß¿ùD8A(¬-h¡d´d¿¸#5A*>°Z¡äjõ¿‘(A,å°@¡¯n¿
+∂FA.ñ,8¡π∂~¿∏8A0ZÑ5¡>ƒf¿ı¯SA2=ÏF¡Û|-¿~EFA4∞€?¡–8‘¿’&-A6$,¡ÿ¢¡uF6A8€#¡O"#¡mÄ=A:(˝%¡Êã(¡RSA<L1¡È¡Ê>aA>¨	¡ﬁd;¡z[A@≈U¡êMH¡&VLAB¡2ûC¡Ùù6ADô¡‡o0¡"’.AFæË¡E‡+¡ß'AHûó¡FÛT¡ä#*AJü£¡–Ge¡Q <AL±ú¡6à[¡ˆPANc[
+¡[d¡H≥]APP/◊¿0»o¡¥H?ARdmŸ¿)ëx¡/NATU˝ª¿ Ÿd¡Á≥=AV¡Çœ¿€Ô{¡Pm3AX¢Ë¡•©q¡Ëá:AZVE¡-A]¡VBA\IV¡‡ÙQ¡–iA^Kr¡]h¡ô4A`‹"¡∑´f¡Õà Abïí‡¿]UO¡jEAdÆÜÊ¿R E¡)‰AfÊ —¿G]¡ƒ;AhkhÃ¿òE¡0ñ)AjåÖ¡äAD¡Í⁄uAlVv4¡ñ+A¡‚â{An´i¡JŸ0¡R“|ApQ¡KDX¡Ë{Ar]5*¡*∏¡:Z At!∞9¡"*¡-AvP¶5¡Ùf¡s0¯@xËH$¡"$ˆ¿vXÎ@zÔ¡°≠Ë¿éA|I¡ö“ˆ¿ÉpA~∆Ÿ¡ŒQÏ¿^z'AÄPœ¡oÄ”¿ÒAÇ I#¡‡Í¿‡˘Ω@Ñì˘/¡|^ˆ¿’ñ¢@Ü¥XA¡c¡¥T·@à7™G¡–ª¡ÃAä≤2B¡^à¡hjÇAåUG¡ƒ¡û…ÉAéoM¡À—Â¿KâAêìo+¡o‡ ¡ÆÑAí‹J¡∂©Œ¿KãbAî            ñ√©¢æ¨Òæ™Äoøò[^>ø;:©?k ≥öK¯øÚ∂?>âæú0Dø Aø\˜ï?û´<“øÚ”æ*≤?†
+R6º+zøÈÒ@¢«) ø($¿<?ä?§áƒ¿∫ŸE¿*dã>¶™Ù˚øùŸí¿hÀÖΩ®t§ø∞Ô£¿‚†?™~V¿áß¢¿5/t>¨Œéz¿œ¡¿∑eaæÆŸÖÅ¿Ñ¿ô⁄a?∞ÊˇN¿C…F¿,rõ?≤¿ e¿„≥
+¿ÙÈÛ?¥LØ¿·+Ñ¿…Éë?∂´∞º¿‰ÙG¿éê?∏8∂Ω¿˛üö¿iH€>∫dèª¿?Õì¿vâ"@ºœ¢¿§w©¿Ñ;@æz∏¿EXr¿8áO@¿ÀñË¿ﬁ“¶¿ÀÙ(@¬ÚZÏ¿œc√¿Y¨@ƒO˝¿Nçç¿
+§@∆ruÛ¿`ÜØ¿$πÉ@»K ‹¿è@∆¿êüê@ ºùÚ¿Yë¿§Oï@Ãß}¡iu≈¿!dá@ŒÍ¡6¡·¿¶õd@–Ks¡›üØ¿êG~@“ü2¡06”¿:à≥@‘Ÿ§¡ª·≈¿\·…@÷6π? Lß± «ø±ÿCtÚ?Ç‡æîØH?⁄T®¿í+¿Ÿzø‹ø›øN•õ¿yŒåø         2     
+ﬂ<    ÷¢ÃAÜºé¡}*@
+xœAN?ê¡n˝#@»ˆ@wná¡p∆+@LeAT¬y¡b?6@DzA
+«v¡Œ==@l‹$A≤Sb¡P5L@ÄÇ;A8*k¡w¯Z@√h:A|Å¡6›H@ÚFA#Ü¡EI@¡™DAÇ†i¡¨õ@n÷HAZ4Y¡Ù∑¢@r§8Aˆo¡Í:≤@ ¥bRAÕQt¡Ø?ù@" XFAqTd¡r$,@$–öAaMW¡˘cã@&º;$Aç J¡ûÏî@(_v
+A¬ÎO¡*äÇ@*œA|[a¡ÉÁß@,Üﬂ$A""R¡
+@.X≈A‹ÙK¡ÔXÌ?0H€(A”Y¡ÿìä?2©80Ax#E¡S˙@4¿Ç@ƒ¢k¡<k5@6üb @;â¡Q/-@8V¨∏@∫Lì¡°%@:tj‘@¬õ¡5´@<¥vˇ@ï%ö¡¿∞@>	≈@◊1¶¡Ìç
+@@;Nô@h®¡âÜ@Bº¯{@}kü¡¬î(@DÑrå@ÌÎî¡X¡/@FÊ÷l@s≥é¡e6C@Hdj @˛-£¡Î˜1@J”∑,@∏`Ø¡ÜS)@L—É@≠j±¡¸9@N%ê@rÜ∏¡êd@P4àÊ?‹Ïµ¡É˙⁄?R4&@(ä¥¡G∑*?T≠íD?ä≥¡Ô^Ò?VNÉ˘?daæ¡-~¯?Xm(@Md≤¡¨≥i@ZG`Û? ï†¡œÔÑ@\≤B}?<I•¡ƒà@^ÊC%@ÙÒ¢¡mìû@`°Ë?‰ó¡Áïá@b·kÃ?rü¡È∑—?d;õ?ﬂi¢¡Í?fO?‘C¢¡√ò$?hÀ¡?¶±ñ¡z(◊?jJ'Â@Ê.±¡l-›?l„ñ–@4Sª¡†Ô¡?nö€ˇ@T∆∞¡Y•9@p]ÌAV¥¨¡“ÀS?r	´@0ΩÄ¡Í$;@tÌ6õ@s∂}¡sƒÜ@vŒnw@	+n¡ﬂ7ç@xøT@
+‚b¡¯xV@z]ˆp@(pg¡D|@|Ωqò@Tûv¡‰Î?~JÉ•@Ñœy¡êKX?ÄÜ[@ X_¡˙*î?ÇV7@õ†R¡™yl@Ñ‘œÙ?®˜O¡‹kö@Ü"êd@^äk¡JfÆ@àã>©@≥Ç¡¥ß¢@äj1Aoô¡í0(@åh”FA˘ñ¡Æ‡4@é!-AˆÁû¡ƒÎ±?ê;„(A‘™°¡D\_@íÍÌ%A?Ñ¡âb9@î            ñÿ#Ãæ ˘æÆUdøòfÎ/ø0•≠?†p4öÀÚÔø®ó¥?6<úæúúø»	FøhËú?ûàÜ…øVì,ø¿í≥?†¿–Ï=öØæÔè@¢BÑæƒ#¿}àá?§·¿ªø3Aj¿áœ˝>¶E˝Éø9tâ¿’USø®î
+~ºW˝Ç¿SÈóø™W&§øˆº∏¿Œ17ø¨rèyø›‘¿ÏAƒøÆO≥ø¯C¿¿8¬?∞»‹ø8Îú¿ºEß?≤’E¿Pù¿Yq@¥ÖÃøˆœÎ¿˜â?∂DŸ¿Û‰Î¿É@∏v´¿)ˆ˘¿M≥>∫∑_ùæÊ1¡Q*ò?º¥à¥=‘¡êŒ7>æ¬ﬁ€>¸‚Û¿z¬ﬁ?¿v"ø.Ø¡Ù+Ò?¬∂hùøï"¡,nù?ƒñsáøÛ¡»é4@∆´??ã$¡R«@»~ë≤?@8#¡≤∂¶? Yû?"¡¸÷>@Ã·{?2°:¡⁄'0@ŒæV°C¡dj@–J0#>uS8¡67p@“6Æ‚?˜“G¡àò+@‘$ê@˚‘E¡"XÒ?÷2˚∏?@¨5≥@ÇΩ≥ÿûÙ˜?1˜øÚÄ2?⁄®¯¿ı–D¿÷yÿ>‹”Ω‡øtÄ}¿Ö∫»ø         3     ”vI<    ÷Æ«∞¿Ç‡n¡r‡SA
+¢$ê¿Œp¡KπDAﬁî¿WΩf¡@à0A,ø∏¿/≤[¡H*Añ«ÿ¿ ([¡ù9Aów¡ÿmO¡ûì6AxÉ¡¬∂Y¡d±HAô–˝¿¢~b¡TYWA›h¡Ã6e¡ñ∆fArR¡ÙŸi¡˛@A]¡9†w¡IÚ8AÕË)¡µl¡\∂NA æé*¡_d¡à5A"ã¡8ùL¡ﬁœQA$˙Z	¡ÜæO¡õrA&Œl¡‡@`¡A(¡ﬂ¡¡≈G¡(øA*Z}¸¿ÇG¡ÊuA,SΩ¯¿à?8¡D=A.r∆·¿ïà0¡Y2A0àÌ‰¿ZÓ8¡+vKA2◊ä
+¡.A.¡,≠>A4qüª¿ınS¡´‡A6Ü¬f¿Ti¡G!A8ö±"¿›w¡©&A:≥À¿É9Ä¡ô/:A<ÙÁW¿˛f{¡Ñ+JA>®~æø¬ªá¡D‰>A@Tzø«ôä¡:Â.AB˘‘*ø*NÖ¡+ADlé–øR{¡—óAFÿw ø¨Zt¡S™AHcÀÍ>z8â¡_AJAûÖ?≠í¡GπALÍù÷>Á˝ë¡$´.ANi?ˇÍï¡bà<APÄd$@#‹í¡`áAR¸õ6@!qö¡¸¸#ATA¿8@Ahå¡≥'AVß›J@‘ë¡
+AXÑ12?=ö¡¸3AZl æÙ˘ç¡
+;Ò@\ƒ¥ƒævPà¡ﬂø◊@^ˆg&?2∆í¡∏Å·@`aqø,yì¡0¿˜@bÿƒ´?∂R¡»æAd”÷3?Õ•t¡“‰˙@f@
+@Å'Å¡H˜@hJé·?û◊u¡E◊AjÚÔ¶øs©é¡¸WAl!¿»·î¡`UAnq»ø…dÜ¡NifAp9Ï@æ÷ˆï¡“]VAr;Zq¿åº`¡˙Atıºé¿:ol¡aj¯@vã(î¿d◊c¡nFœ@xíóÉ¿®¥O¡~”ƒ@z4Z¿ çD¡cz‰@|ÉM¿ƒﬁL¡ë´A~œD/¿Ô#C¡Õ˛AÄÍºC¿˛´4¡Ö.‹@Ç"Gâ¿í‚H¡&®ò@Ñ¸'õ¿yS¡≤Åz@Üuü•¿ìm¡Pá∏@àFŸù¿ÁÅ{¡}æˇ@ä€Ø∞¿&z¡V®mAå,ˇ™¿Õá¡ü)fAéh∞’¿Æ&u¡D*zAê∫•á¿>y¡ÊxAíj ÷¿Ê€d¡≤ßMAî            ñIó°æƒﬂ	øuódøòàC*øÁ∞?¿ç ≤öÜÚøS¡?7i<úV∑Îæˆy;ø^î†?ûyu≈ør¡bø”◊ù?†∆ÔæÁÇ$æ3@¢zct>©µ¿w}µ?§øÒÒ[¿ØÇ >¶*‚º>9∫ë¿&=£æ®yA®?∫≠í¿’Yi>™ÎÙæñ∫∏¿…YΩ¨æª*›¿kñæÆ«Ÿø˙Æ¿I’>∞0ÎÎø‹»É¿j?≤îm6¿∫‹c¿†Ç?¥ Ê2¿sŸÀ¿˙“&?∂&Ør¿<Ω¿Œ¸,?∏–¢9¿¬3„¿œ`#æ∫+.¿Ü¨Â¿\˙?ºx©⁄øâzÒ¿42@æÃ G¿œ¿Oõ,@¿hók¿¶È¡„â @¬”´^¿Kj¡:ú?ƒÙ'ó¿Ç<¡5ÍÈ?∆øh¿E¡˚_V@»⁄(¿;É¡ö(q@ ≥«ä¿|™
+¡ú]Å@ÃÑﬂÉ¿|E)¡yáR@Œüw¿^Ä2¡?m@–zπ¶¿»Å(¡
+yL@“,Qq¿±≠5¡å è@‘‰¥W¿à1-¡#rß@÷·#π? »ò± ~–1ÿb˛?çüñæ•ÛN?⁄–,LøÚâ3¿ú∂4ø‹g?Òvå¿ç7Øø         4     MÓ≥=    ÷ AT8>†√5@
+ì˚A;⁄ø»óﬁ?˝µˆ@⁄Ê‰øî,¯?@p˜@ey¿zzK@»_A E„øuâ@ÌA–¬¿~‹µ@{A¬◊èøﬁÕ…@È∞A879ΩT™@‡3Aàsc?ó~Æ@ê’+Ag•ø<(‘@D§4A§*¥øÊ.∂@ 0AÆ⁄•æË®·@ ú∆/A¡8¿(œÍ@"øQA‹—JøÿïÁ@$ÛTAÎ÷c¿Ió¥@&ÜASúé¿$ß@(Æ‹$A*ËP¿b;£@*∑A∞z¿R€“@,=Á@°,¿OÕ@.±4Î@—X@¿ÿ¬Ó@0 ˆ”@¥VY¿òw∫@2âÌ”@¢Ú‰øísœ@4r=Ì@‡L\¿‘Y@6Æ¨‚@pg¿“]?8ªìﬁ@Îù„øk¿øæ:8∞Ó@Mkıæÿ≥˚æ<\A§õ!>Ó≠?>∑Î@æ˝U>€ø@çŸ@ê™Íæˆæ3¿ByE…@∞]‡ø€;+¿DXÏ @]ô¿ŒÈ∏øFÿº@êwZ¿·wØøHlÁ∑@∂¿¶ê¿J(£æ@º∑ÖøÒUù¿L‡ˆ–@Ÿ:;Ë+Ç¿NÆè⁄@òf?çÙå¿PJ–ò@‹Ùåæ û∞¿R/¶à@íføÁê»¿Tƒ[†@4◊!?8k¬¿Vp¬Ä@ V=‡Hô¿X∆’@{éúøå∑¿Z,0‘@≥›]¿áwâ¿\>˙–@=ˇÜ¿Ï$a¿^RÆÃ@÷Ù~¿Œéß¿`58ˆ@è<O¿NRå¿bUõâ@~}-¿Écq¿d9á@‰ˇZ¿ﬁé<¿f0ëy@m:L¿rï¿hn@é›Ëøπ˙a¿jw˛@Ú(Ï?Z_˙øl9ôı@&@`ºR¿nºA¡Ê?≤h¨øp±KË@ì^@4≤Vør¬œ@@>n¿zHà?tmÈ@<§õ¿>àn?vÃº◊@◊•√¿⁄‘õ?x~Â¨@ò¸»¿QÀ?zNËí@¡§¿*¨ÿ?|;º£@!_x¿^∂?~é;ì@ÇÖ;¿$1¬?Äz@b@FTß¿* ¯?Ç≈¸ö@Ù¿Ìµ–?ÑÃˆ≤@Û ¡òG±?ÜgﬁÎ@8êﬂ¿>;ã?àòaAÔ5ò¿zq-?äò÷A^˛‰??63@å%∑A·@œÎÄ@é!;AÀà@ˇ™@êñ}$A¥Ã¸?€¥”?í
+âA&æ¸É@î            ñØïùæÓæ∑Toøòœ{ø\µ?¿=Q≥ö^X‚ø£”?L∏æúeˆøQÕaøcè?û¬ô”ø˘…~ø™{Ö?†
+≥æP÷∏æræ@¢ß∑%>œ#¿—gî?§—!öΩ˛ñR¿˘æ¶ó∂°?¥‡j¿ƒÚëø®€	@Íπn¿∆˜˘æ™aã?Te£¿WÀø¨d±Ÿ?∂»µ¿#∫¿Æ…ÄΩºù≤¿M8ãø∞ˆ>Gøg&î¿òiÏæ≤lVÛøÙ¬ò¿tµWº¥äØ+øWˇ€¿Âä≥ø∂cW€ø,ñ◊¿8Ÿø∏ÚÜæS∑È¿ï¿∫PÅ˝æ€˙¿…bkæºN›Åø
+GÒ¿pb/?æÓtø1≈¡Gƒø¿3ﬁ}? ¨ˇ¿)Ñ>¬«∏ƒ?™·¿¥™°=ƒ®wø?⁄¢
+¡qüø∆›ôõ?ó;
+¡ƒø?»`?z˝¿ó¡@ z "?b´¡0<€?ÃØ[-@Õ[¡(8‚?ŒxˇA@;ß¡úq~?–>ÿ-@ñ≈¡ Ò+@“˚1`@∞©ı¿~Ø‡?‘,L<@#i‹¿ƒ/@÷§;π?  ∞ $Ï2ÿ
+ÅÙ?çúæ3‘X?⁄Ò2øÃP)¿˝·óø‹íy‘?RA¿Û-ˆø         5     Äíà=    ÷ ∫¡¬â¡Æ˜ú>
+ñÌ¿‡#å¡Ä?ØÀ¿¥TÖ¡ñ*b>jï“¿˝v¡ñÉŒæ"c˝¿‚`q¡;eøQ*¡∂y]¡™ßø‰Ü¡:„_¡ıÒìøC!¡⁄Rv¡¿=Qø:–/¡Zd}¡‹‚:ø¬H-¡¢ãX¡Ω¨¿êü=¡V2]¡â£¿·=*¡∆åG¡Ö¿ òﬂ'¡ÅÄ`¡tæL¿"+#¡«ÅT¡D√æ$R∫˘¿#^¡∆Q.¿&m¡Ü¡k¡∫O¿(«ˇ¿∆O¡ÑP¿*Zk◊¿ma¡ÑR'¿,~œˇ¿z,H¡π"ø.ﬂû¡≥<¡bôø0ëÛ›¿§‰C¡0',ø2Lâ¡•.F¡º‰ >4∑Iπ¿ZÈk¡.
+)ø6b,¢¿'mà¡&π?8éßõ¿&í¡c˝£?:=‚Ω¿Ó≤ò¡Ê3œ?<qÓÊ¿ÑLï¡
+A¨?>Ë∂¿ˆî¢¡ø@@µå¿´ ¶¡Ò«@B%ŒT¿∆mü¡ÅI@D}Ôa¿uQï¡¯‘ª?FÉ–*¿Ü≥ê¡Çßñ?HŒ;ˇøt\§¡ø@Jı¸¿%∏Æ¡ÿˇC@Lpy¿Ø¡´ÆC@Nëïê¿áı≥¡=≠c@P4L¿–@Ø¡©í@R‘˛ãøBoØ¡≠˙ï@TÒz+¿5'∂¡õ†@VÛ$¿∫2®¡VT¢@XÇv ¿KÀµ¡’¨$@ZÏ:™øv»ß¡Ñ?\ˇ.ûøÁ†¡næ>^óhüæÿ™¡‘*ò?`p√Óøﬂä≠¡hD‘>b„uÑøCYú¡–bA@d!bømHï¡É+@fÿ#Ωâ∏ü¡∂J@h ±øIbö¡ÏÍÄ@j·¿¿n™¡2@lÍX¡¬ˆ£¡SV@n¡’¿.0¥¡ò]@pYìÎ¿èˇ´¡Ê^µ?rXÇ~¿©¥Å¡Jw8>t»C]¿ ŸÇ¡L˜èøv”¿väx¡pÁÃøx,Óøjôi¡Ìœ>øzo˚¿„/g¡nÉ?|t˙\¿◊Ws¡äã?~¬t¿^yo¡ÄÆˇ?Ä0ˆÛø†\¡Â)†?Çi∑Eø'Ó[¡^ÃôøÑ√§æ„é^¡#_¿Üe¿
+Ûy¡2¶&¿à‘·v¿	â¡fW‚øäñ"¡‡Ïë¡Á#?å®¸!¡ï¡'Ú?éıO¡Xõ¡√Åæêí∏5¡Ô„å¡
+Ø =íÆ2¡XÈ¡H5ßæî            ñ∆ßæGrø†á_øòÖ§2ø∂Ã≠?X˘Á2ö _ˆøc∏±?÷‹æú2ºŸæò7Mø6Iù?û\ãøø•Äøtõ?†rz¥Ωb@Væ∫Í@¢2ÍÀ>‹ô¿±`∫?§8¢æWg`¿Ê:>¶6 ±>*Q¿ÁNóø®N◊ú?<|(¿[øåø™B1Ç?6{í¿
+L¿ø¨5?Ó¯ñ¿}¸¿ÆKﬂ:?Æ¿~tø∞<»)ΩŒ©û¿Zı>≤∫»¢æZ±¿Ï6¡?¥4¨?$Vÿ¿À\…æ∂√@8‚◊¿FI{ø∏êÿœ?πMﬁ¿πÅ&?∫ä,”>ÍË˙¿–Fxøº“@øTˆ¿(b!øæÖR‡>±ﬁˆ¿¿N¿¿6j?)Û¡zZ&ø¬‹Î¶?RÒ¡√¸∑>ƒ›îÊ?Äƒ¡FÙ¢ø∆0^ÇºŒ&¡r%éø»°døù¯%¡VfÊæ ™–∞æ‘w&¡hx	¿Ãl)?Ìæ;¡NY]øŒS(∂?Ç¥;¡X"©Ω–bç?V!A¡wÁø“ÛõæL¡TV⁄æ‘àøæ«K¡™	?÷Ïπ? S<1Ä?±ÿäDÚ?∑äìΩˆ“h?⁄2¥øËÆX¿ÂÂ>‹ºÊéæ‘9¿É€˛ø         
+6     ∂=    ÷˘È∏¿íÍÂ¿$Iy¡
+KÔ◊¿~≠‚¿†2i¡BãÀ¿ûÇË¿ÔS¡éo†¿sëÔ¿ ÄO¡≥ÑÄ¿…¿Ó¿Ò=_¡Ïµ ¿»'Ó¿u¡\¡‡¿≈Ò¿‹#t¡£ƒS¿F¬Ô¿ŸdÄ¡'S¿åàÚ¿#tà¡§–øI¡
+ê{¡∆t¿†n¡R£x¡ƒøpÇ¡•qÜ¡ Œ=0ø÷Ï¡úws¡"¶∏∑øP◊¿‰Ïx¡$ΩS¿b
+¡ReO¡&b
+¿Z:¡å5V¡(Wøk|
+¡∞AM¡*]"¿¬–
+¡¢à?¡,∂S¿–•ƒ¿>Q¡.6Õ¿Vƒß¿™ÀZ¡0õRâø∞»¿J L¡2í≈(¿ò°¬¿∂ﬂA¡4fï¿VÜÚ¿{?¡6 ’Ë¿<úÊ¿3ÂB¡8HÈ	¡öÅ‡¿÷õH¡:‘ù¡Dÿ€¿ã^¡<›€ ¡í+⁄¿“^n¡>Ã“$¡LŒ“¿@ûc¡@Å3¡∂÷—¿
+∞R¡B˛Ì,¡˜◊¿eT=¡DLË¡zﬂ¿L7¡Fåø¡®1‡¿òH&¡Hë*A¡oº“¿6L0¡JsÂS¡‘‚ ¿
+´?¡L©ÒH¡^« ¿—PT¡N‚0P¡Pf«¿∫Çb¡PLÚ\¡kù¿R@¡R#de¡±Îì¿
+Z1¡Tj£h¡ÛFú¿r˘L¡V¯òO¡¨;á¿÷C¡Xpß`¡L”‚¿HJ?¡ZdE¡ëí˛¿4Û%¡\»é9¡vü¡Ãå¡^ëT¡y˚¿Y]¡`¶4E¡£ˆ¡÷<2¡b¬q>¡tw≥¿‹∞¡d¯¨M¡ño≤¿öB¡fh&9¡Äàì¿/∂"¡hÚv2¡‰”¿¿Ù¡j¯∞+¡1p¬¿L£}¡l$B¡Lg∫¿*âÄ¡n°$¡CÎ„¿Î»Ö¡pË‚¡Ùâ°¿dÇ¡rY⁄¿3HÌ¿iX-¡t»ï€¿T¡è„&¡v!Pœ¿1˙¡F¡x2ƒ¿¿´˜ ¡*¡zïN¿¿¸%◊¿!ñ
+¡| ⁄Ã¿&Õ¿®_¡~ŒÈ»¿ÍV¨¿Ì+%¡Ä«≤¿ÄŸ¿¿4˛¿Çö)±¿Øö¡“yﬁ¿ÑÃi≠¿|¡ø’¿Ü¨…–¿T}!¡Ïï¡à¶Â¿w0¡n1¡ä“C ¿˙_‚¿z¯â¡å¥h™¿:B¿/~ë¡é˛«Õ¿‚ µ¿∆ã¡êüı¿¿‡¿4ã¡í≈úç¿òPÎ¿øot¡î            ñ¨ì æ∂„æjøòv_=øG}™?Ä'3öu¯˙ø68¨?Ã1ˆΩú}§ø÷]øÉ∑è?ûòªÕø¿fôøªNf?†ŒÚøN”ææt@¢·˙ê>∏¿j[•?§æo?|ºO¿jÍ°æ¶Êƒ©? Zí¿ı¿æ®f≈?îï¿b›j?™Í±>FO¥¿¬Áø¨6ã>®◊¿	JΩÆ4ƒPøƒÁ°¿‡¥dø∞∆jAøY1n¿~'^ø≤∞q⁄ø	P>¿ƒ.}ø¥(¿Ú&∫¿
+ôø∂{.¿û"’¿k¡ø∏™–4¿ÇL¢¿ôâø∫óW¿F<Ã¿!t'¿ºVÆˆøN˛≤¿£V¿æŸ{Øø˙JÂ¿çÄ4¿¿>Ÿ`¿T—‹¿¥i8¿¬"=á¿µï¬¿
+ˇ2¿ƒI€t¿–iÒ¿¨¡¿∆)e¿ ]˜¿o”Ö¿»Pú=¿§≈È¿®)ü¿ ÙIO¿û”¡(¨¿Ãè°¿.`˚¿'î¿Œï∞µ¿7tÊ¿¯Å¿–ù?´¿¡	Ωå¿“·w´¿
+Ò¿Ní¿¿‘r,Æ¿“ì—¿§~∆¿÷`∫?  @≥   ≥ÿQZ˝?®dæävX?⁄M:ä?®)(¿rkÜø‹µ@FÃñ¿Œ•?ø         7     |=    ÷ﬁ©@ª'¡pPÊ¿
+»5≈@éÕ$¡º√¿ƒÇ∂@Õ§¡ﬂ›õ¿ìÙä@ìø¡ØÀñ¿^◊[@6¡>1∏¿÷ßˆ?n|¡Á∫¿b_Œ?ˆó!¡ÃÁ¿W9@PÁ&¡á¸¿2«J@[û/¡,¡åÑá?áh¡#¡•øú?¡4 ¡$)v<◊¡∆•˛¿ Äß∂?ÎË ¡d∆¡"$÷Ñ?ò_0¡|≠Ë¿$∑€≥?≥#¡¶éÆ¿&‡8Ò?Z?¡$ôè¿(ê=ﬁ?{Ó¿¥j√¿*l®>õ≠¡;´¿,VÓ≠?ÅM*¡æ`ô¿.∫„?é©'¡*s¿0∫Ã›?s?:¡c∫°¿2<Hå>Êa(¡÷xò¿4¢HÅ@‰å¡,un¿6¨”@ø}¡+Õs¿8*.ˇ@¡Å¿:+A¥7#¡#i©¿<ä[@Ä÷&¡>≠»¿>ÎAå>'¡éú∞¿@Œ≥*AzO#¡ƒyé¿B…$A¸¡à§I¿Dq.A1¢¡„>¿Fq	A∂Ù¡¥™˝øHŸ„6AºÊ¡Ω„¿J≈ÒIAO™ ¡≈îG¿L~@A®√#¡W é¿N∏^HA≤•+¡ùR•¿PµUAÁ≠5¡†8¿RwZAìÎ6¡Í≥ÈøT*eAtæ5¡`XZ¿V
+∆KA|OC¡—yH¿X@∏UA_≤¡s‘K¿Zﬁ¿:A_«¡üt·ø\jT-A‚ô˙¿Äèóø^HAx†¡›oáø`¶Í=Ad«Ô¿*Œ!¿bËó3A‹√(¡˙¨wødä&Aû"¡πr”æfÑwAAñ°(¡˜Eöæhñô/A⁄9¡¨ §øj.'AHÛ1¡6ò‡¿lEA¡ƒ%¡h¶¡n9ÛA"„C¡¿‚·¿pﬂ=A(f4¡;‚¿r°Yƒ@’¡Kå ¿tH‹ø@:¥˚¿áé¿vfe¥@\kÏ¿}^zøxâ‘¶@≠¡‚qΩz~™ß@]ô¡ í¢æ|‹d∏@r¶"¡¸2ƒø~∆yº@ŒÌ3¡)‘øÄ˚âú@ô¥&¡Ï∑Â>Ç"ö@Ùv˙¿?†?Ñ;Ûô@)≈’¿¿Á’?Ü≤@¥@¯˝ ¿Øõ/øàWÀ@Ò „¿oQ<¿ä6»∏@ı_0¡ˇõ¡å†Äï@2O3¡C¡éù≤”@-B¡§%¡êW¯÷@œÓ¡–p¡í
+°z@…∫#¡FÊﬂ¿î            ñ8“—æWëødUøò„Dø‚0±?Ï¸†3ö∫Îøæ?¬ﬁ1=ú èø«Pø∆◊ñ?ûvQ—øãj{øäó?†Ü‹¬æ¸·`æ U@¢Ù˚5>Fı¿Û9û?§úc6ør]k¿ﬂœ>>¶Kã>7<à¿§'Wø®™•†?/ùr¿êû>ø™Gë£>X”∂¿ßÔæ¨ÓM?cì“¿3ôïøÆØö
+ø ¿¿è’?∞“[èøqDú¿◊;Å?≤dB˚øKıö¿m?¥¡g9øTÌÍ¿Eä?∂á‰ﬁøUMÌ¿Ø ª?∏å!øZ¡ ¡ãÄÄ>∫Po›=P∏ˆ¿˜@º_ô>5êŸ¿lg8@æZ˝„æ
+Î¡cà>@¿¥'Ω?¡É5ˇ?¬…ú@@Ò¿âƒ?ƒÆ∫™?¡›Œì?∆”3	@‡1¡(	I@»$"…? )¡8Ç@ |	@R-"¡Ú8@ÃÙ´e@dÚ¡HùP@Œ‹îÉ@˚º¡»tÅ@–∞¥d@B√¿>%g@“y∏ç@¿œ¡‡’@‘vOâ@†/¡ √“?÷˛øπ?`Ã1xè¶≤ÿ¬$ @†?≥ΩYnX?⁄ÿP«ø ªM¿U†æ‹oΩÖÅ¿ÆtÓø         8     Ó>g=    ÷'3?A˛ :¡Éó@
+C0ApºI¡3ßã@møAË	D¡Ú°r@{RA⁄U.¡Ï‹e@6ù'AÆ¡:>x@Ñ'AAπ¡¥i@∞|<A% ¡i]ä@ ≠FAÿC¡!xõ@¸´VA	‰¡>°@î <A€≈‡¿òá∞@®{LAj˘€¿ƒº@7A∞Ù¿¿–'¶@ €Í2AøÏ¿0åÀ@"&`FA6Ó¿^ùg@$…⁄AeÚˆ¿<Bá@&Ñ…Aå5˘¿˙™@(lAp’¿ÅÑÄ@*ãbA`I¡Çù{@,]©'AV* ¡)á
+@.§6A®1¡Äf ?0tŸ%A*∑›¿Mã@2E=A+6¡T0—?4t.	At *¡
+ŸH@6≥§AxTT¡PµX@8bLA€Âi¡îÒ^@:ÑZ(A§3o¡dnÄ@<‹Y5A[_¡¯6è@>ÿ’-AV_Ç¡>9Å@@ç∫ArÎâ¡€#a@BqA%á¡∫B@DZA9µx¡≤òA@F‹È@l(u¡çÎ-@H,˝@Ÿ™ê¡¥’%@J#õA±ô¡øÿB@LÓ‡!Al¿î¡©Z@N‰œ.A9µò¡ÜØr@PŸA*È¢¡R˚@RÓA|ß¡ (@T¨QA®⁄†¡$åå?V6IAØSß¡øDÒ?XAÉAL!ù¡—Ä@Z†¥“@ØÁê¡fÜV@\Æ¨ø@7Åä¡‘<:@^&Ü√@[nò¡B’C@`‹∑◊@1ê¡î¨ç@bˆÙ@÷ê¡ùRä?dŒñA‹Fê¡≠ƒ>fº6„@7ëà¡®‰b?h˝Ì›@nåñ¡+]?j]GAœÜ¡«áì@lû\VAò=¡K‘Ä@n‘-HAp6í¡IPè@p|ÚGA[∂Ç¡kæ@råqÙ@QN¡c6@tbî“@.IM¡ﬁq@v ï®@ÑQH¡s…Z@xÁ˛†@DëD¡â‚@z«l¡@ÎÂE¡Rﬁç?|ÎBÎ@pJ¡>¡æ?~l∆A≠&L¡ †5?ÄrSæ@ÚÇA¡ô8b=Ç˙Xk@k+>¡6”◊?Ñ?„3@Ø}:¡ À @Üè@·I¡a†Ñ@àûyŸ@qP¡Åèö@ä°XAçü?¡éNØ@åŒcAÏZ.¡ò3¬@é·aA‰¸L¡Çáè@êDGQAˆ‡P¡YÖ @íËn:AßÖ$¡˘≈ê@î            ñÊ√æ^æø∞ç_øò<ø	Ø±?"_≥öòâÈøüd ?⁄H¨=úv≥ø`ç^øQ2ì?ûXŒø¯°føΩî?†§dæﬁ™˙æÀ6@¢ªùáΩ⁄¸'¿ºuw?§›VøuÔW¿8Üø¶åVüΩøK¿>Íø®ÃáN?fŒ"¿·ø™Ë}>Æ†í¿±œ¿¨kÓ`?Íù¿(Q¿Æ¥	Íæû≠¿¯¿ø∞yCÇø‰¢õ¿÷z—æ≤à6æøΩÆ¿;⁄?¥ö˝±æs€¿Òˇﬂø∂s[ûøß Ë¿®—°ø∏NÃøædáﬁ¿&“5¿∫6m?L=Ì¿sèøºoˇÂ?x±‚¿¢√ÿøæRÕä?†æﬂ¿
+æ¿˝^?ì¯¡M˛pø¬T‹`?õ¡h3¸øƒÊy≈Ω-U¡`‚Ùæ∆úa@”¡ËX¿Ω»Ù±:@=¶¡ ,øæ ¨8?ãÌ¡!dq?ÃÅ√@∆·/¡/mæŒßÒ@®Ä2¡v¬¶ø–Gõ≠? «7¡é?º=“†#`@∆S7¡Ê3ÿ>‘, â@®É7¡∏ﬂcæ÷¨ëπ?`6_≤,ªY3ÿ“%ı?#!öæ∞Zø⁄\˝Ëø§€:¿J¸1ø‹ò@ø*P.¿F#¿         9     %∏:=    ÷¡Âî@ÖQé¿∂⁄"¡
+axª@làã¿ÅS¡hëΩ@≈jl¿øæ¡K ò@,:I¿\óı¿˙,b@$U¿≈¡H1@ ]?¿Ü§¸¿ˇ±±?ÜˆA¿AÛ¡ò @$dv¿àO!¡7&ˆ?~%à¿æ3/¡§ƒØ?æ˛‘ø3	¡&˜@?•–hø[¡J&@ì\ïøVA"¡ «Ωv?<xÓø˛«.¡"v§œ>ÄÓ^¿Ó1¡$—Œ@Ø^“ø((Â¿&=m0@⁄jø6‹¿(ºÂÄ?Lé†ø¬4„¿*	]@pËørâƒ¿,(÷∆?Ë—Ç¿ ëﬂ¿.·ß@{√á¿ñá¬¿02!ª?8›†¿† ¿2ÿˇ?≤îr¿¨†”¿4–ò@”p'¿Ã◊¿6¢á‰@ïPk¿Ù€¿8”yAÕá¿tD¡:BHA∏Pô¿◊¡<÷öﬂ@¬õ¿&Ã ¡>∑PAQÕ©¿ï!¡@>u(AµMß¿Î´¡BE¸)A@ñ¿Œ(¡D"∂AlÕÖ¿™@Ó¿Fÿ–A”@t¿¢≤Õ¿HºI@A¶ô¿fŸÔ¿J √KA÷|¥¿G(	¡L\Ç<AB›¥¿ÈÔ¡ND^>A¬"À¿K{&¡PñçMAÁe‰¿Ö8¡RÿWAæÁ¿Õ;Î¿T±ÇTAî,˜¿H'¡VJá>AÖYÙ¿˘û ¡X¸e[ACo¶¿⁄D¡ZË(IAtzW¿FÜÌ¿\TZAQìT¿_Á¿^áIAÑ;¿ó⁄¡`˚˚@A3æ.¿qã÷¿bºmAAaf¨¿°¬¿dÆN9Aí¯ï¿À:≠¿f¸RA¯WÆ¿ŒR∏¿h∫58A›‰…¿˚⁄ø¿jﬁOA¶≈¿h¥9¡l|AÇ‹¨¿‰0H¡n≠ÛA3È¿‘Ê3¡pBª*AÏ‹–¿îå?¡r¢aÁ@ C¿ÜÑ«¿tÙKÚ@S[◊ø•ä∆¿v.˙@F¨}ø h†¿x~ı@œê⁄øn⁄t¿zxXÍ@aãC¿q¬s¿|Ü‚@<m¿DØ†¿~
+⁄@}ò¿ R£¿Äuú‚@ded¿‚Ñ8¿Ç¨˘@(Yzøÿ=$¿Ñ‰. A6(W>G¿Ü≥A&Øt=„F£¿à«Û@ìäøÒ>„¿ä;é@$<ß¿çŸ;¡åÏ‚´@†ç¿ûÁG¡é◊ G@`£´¿µ	D¡êÓpß@äÍÕ¿ßË:¡í ∂a@ﬁ`y¿M-¡î            ñåâúæß5ÔæZ•pøò*ÙNøf¶? qÅ1ö]™¿Ëâ®?@$Fºú?ê¯æÁnoøëé?ûd)…øû·Mø˘xú?†¶&æT‹)øç@¢iÿØΩ¢”,¿ˆpe?§$Y¥?·è?¿Ñ˘Ò?¶*’¨?X4É¿ZE=@®˛˙Ó>Œó¿5@™À7"@|]ü¿~O(@¨ITE@†G∫¿ºôT@Æ3ÓJ@e
+ê¿÷Ôƒ?∞∏Œ @àk^¿ôz?≤ˆÆ:@r◊=¿H5>Ω¥5©è@ΩKû¿øãä?∂R`ë@©Œæ¿Hzæ?∏˜!è@:•†¿)^◊ª∫ïd∂@ìﬂÑ¿Ë]Œ?ººiÆ@nÜh¿ Ö"@æ “@”Ôô¿:◊?¿?˘¡@\ˆE¿4˘?¬>˙®@∫Ô¿ÄQÚ>ƒ[Ω√@=@`¿Êæ∆Ü5Ï@⁄ı¿2ªc?»ºﬂÍ@ƒ”˝øV¢Û? kıA¥*C¿Å?Ã⁄≈Ò@(§øãπæŒåA,.øßµ1>–h_’@G∑&ø˙Ákæ“L∑˝@T}·øÙ¡ºø‘Rc˛@úÁ/¿:%÷ø÷≥Lπ?ƒ≥‡N#≥ÿé˛˚?‹>ΩÊ1_?⁄≠Vﬁ?k?¿õ@‹ûcÆ?ATm¿hØ~@        ﬁwv”IÕVÉÚOb¨GæÓŒ 10     c≈◊<    ÷‰ÿAP¥?2∂c@
+¿πA∞ï?x”.@XY˚@ì/6ø$qI@' A0Áçøäè@ΩwAçÄæw.™@pA^*ˆæÁzÿ@ŒlA˙H?“>‚@KA<œ?√ª@:#AûA%@ó‡π@6Aæ^?à–Ó@ºr>Aﬁù>ÁÖ‘@á
+=A.Ø ?Æ~ˆ@ \ä5A ¡Â;Ø∑A"0ÜAó~Æ?M˚@$NrA‰ÏøBA›@&dãA1)¿çÉ⁄@(¨Ú)AÄ≤ˇøñY«@*&!A™„ÛøÒÕ˛@,ﬂ˙@ò˜
+øÕÙ@.:Ë@Í6µøÁÎ@0>è‰@Îî>bg@2∂éAºõø˘jA4öàÙ@≤|¿w´ö@6Fí„@√9¡ø:@8Bóﬁ@˜èøH›j?:∫É@õ≤=N≠Ù><C˛A“X?§X≥?>V Ô@Ω€>†¿_ø@PÊ‹@Hø§/ﬂøBÓÄ…@ﬁó◊øÈ•øDÒÙ…@10¿“¬{=Fíîº@ÍT?¿|≠>H÷∫@j˛¿å¿JâH»@›∫–ø»°j¿L¢H€@Ä“◊æF¿Nÿ Ó@bO>îui¿PTÙ•@¥¿åøPÒì¿Rhˇ¥@O	øæcó©¿TÒã@ CøÈoÇ¿V¸™ñ@öÚø}{¶¿X”Ç·@zÁ¿:Nâ¿ZHe—@Bw¿Ê¿\≠îÛ@–lw¿&¿^∫c»@ß˝è¿<Û”ø`“Û…@ïç¿äZ¿b◊íä@wp/¿˜¿¿d*FÉ@Ë[W¿¥Õºøf‹ˆz@»›T¿¬3K¿hçÃq@TEËøgˆ¿j◊A??k·¿ølX>Aå
+‚?˙Îöøn¿C˛@—Ê>@84#øpæ»˛@]Í˛?l?:¿r¯ œ@∞Ä-¿∞â.@tg‰@ÄÚ{¿aô&@vk~–@kÏ¢¿áE@xrm©@–ç†¿ |p@zMPî@ïår¿0L{@|ﬁ¶@L˚)¿¿∞V@~£ñ@Ê
+⁄ø8åa@Ä~Ãl@5ıi¿–é@ÇI~ô@&í«¿>èã@ÑI´@˙Í¿¬ÉÜ@Üzª·@⁄¡¿∂<=@àó~A¢Ç¿®˚@äSALf>@øD@åﬁ
+%AZm@3ÿÑ@é—
+Aø'e@¯õ@êÀÛ)AWã@Ç@í3”A#kw?≈õ@î            ñiXºæ2˜Ïæn®iøò™„,øFj≠?`¡ë3öÄÔønπª?mäæú>„æEbøDó?ûkπøJÀúøFal?†,ŒæÕñèæÌZ@¢Ë‡˛>Ôe¿>?≥?§¶íıæ2f¿◊Õ>¶ ∆≠>X⁄ô¿2ÛúΩ®ã8≥?»Óí¿∆ì\=™ÙË)æîΩ¿F•J?¨Ä˘ﬂ=(÷‚¿ÿY?Æ˜ÎÇød»≠¿T¿Ÿ?∞êä∫øËsÜ¿<ÉØ?≤F¿¶3c¿eI@¥i„¬øA£∆¿πæ5@∂á3¿‹ª¿R˝N@∏ä¨–ø?KË¿Êç%@∫E*ø‚h¿¿ä4É@º# æ}ãû¿â|Ö@æ"p†ø Ã¿3û@¿Õ.?÷ì◊¿˘~@¬ô6≤?Ê∆¿ønU@ƒv€?π—˜¿‡/d@∆c†?…b›¿⁄¡¨@»`úl?‡S≈¿Ïƒ@ ∞êL?[v˚¿(?∑@Ãjw0@ÕUÊ¿høÆ@ŒqôF@u™¡¨‚û@–MÍ>@≥âÍ¿ﬁ„–@“Í°j@œŸ√¿rC¢@‘8ıV@4Ã•¿∆∑©@÷JIπ? I≤@&2ÿ(ÁÈ?nË æÆ:j?⁄f€uø∞F¿#◊‚æ‹ÿ^„=4“¶¿@æàø         11     ¨Qq=    ÷)&J¡NıF¡$Z¿
+ZèO¡§>=¡Fû¿;A¡X˜/¡£˜¬ø∞,¡zM,¡ºP¿0G'¡&6¡NQ¿¡N<3¡^*~¿¬¡f=¡∫Ä©¿Æù,¡AïI¡‚5£¿Ff3¡T¡ñ∑¿r¡L¯L¡Dª¿ ÃÒ¿˙dD¡’–π¿ßÌ¡àZ¡‹@§¿ È\¡’R¡~‡⁄¿"‰¡¡<”1¡ë¬¿$¿	¡¬X?¡Ω÷E¿&§NÊ¿˛B¡wæh¿(Û˝¿K6¡¬X¿*k¡ˆΩN¡D,¿,©™¡”Ñ¡ÖöÅ¿. i¡-(¡•é¿0<¸¿x0¡+ó¿2≈P¡`¡‚ˇC¿4i!¡.h"¡0yƒø6fÄF¡w˘'¡«$áæ8£ëZ¡fî,¡Âõ>:æah¡¿Ö:¡ÿ#µæ<Ñ¸b¡DâA¡ !œø>8t{¡êøA¡á∑]>@Ì¡¨4:¡DDø?BºÂq¡!h,¡V_	@D|`^¡∞g%¡∫Œ?FK„T¡ı]¡Ã@H&;|¡€%¡`‰[@Jˇ8á¡~ 5¡ä*i@LE.à¡0b?¡Ω∞@N≤é¡¢G¡‚4@Pi,í¡ó*¡⁄{@R≤ó¡È7¡˜IÖ@TÔíî¡y˝ ¡’-E@Vadí¡,B¡l∫ï@XôŸÖ¡Tº@¡˜ç@ZÀ–k¡Ä(¡!Ëë@\Ωr¡È6"¡»K∞@^oËg¡¨Ò8¡ñÊñ@`ˆ∑\¡†¿ ¡&pà@b»Ä¡Ù/¡+ìW@d¨ Ö¡a˝	¡püâ@f°ÙÑ¡âÃ¡Y¡@hrOr¡‹ú¡Ç˝V@jÉ”Ö¡é£U¡<ü øl¥·â¡T_O¡KÂønÍ…ç¡4n\¡Ë∞‰>p
+à{¡‰e¡Më_ør„¢6¡“P¡¥
+ﬂ>t¿≠'¡ûô$¡Ç•?v¡—“¡8 @x≈≈¡=±¡XÃÍ?z¡ª&¡‚ZÒ¿@øs?|ñ∑6¡ﬁ‚¡jAØ>~x1B¡v˙¿vüæÄtΩ&¡¨íœ¿·˙4?Ç≈B¡Î¿‹x @Ñ¨ÜÚ¿F¿¸¿¯H@Ü°/¡º¡¸ë+@à…')¡k¸5¡ˆx∞?ähn[¡ÚµW¡®8ä¿åœMM¡†ˇg¡Lt¿é–¥W¡èIW¡U∑¿ê£›p¡
+ÍV¡s¿íx¿5¡NiC¡†ò{¿î            ñt≤ûæ'z∆æ’íwøò@=øö‘©?@dÛ≤ö˛¯ø<∑?—jæú™≈ø`lbøÄë?ûT …øÿ∏ø`dß?†˛iùΩªÆAø“@¢ÿ£ø'*¿DJ5?§ÜΩøq#:¿©zWø¶HX«øˇÅå¿¨Qûø®&
+uøB†¿ õø™£“@¿bò¿£âçø¨äa¿ëπ¿“ö¬øÆb«l¿ÏÂf¿Twø∞:<¿N:"¿ºr8ø≤rU¿
+˚±ø–ˆ(ø¥û	•¿,Je¿ääø∂–É≠¿¸Y7¿SAÌø∏‹±¿<πê¿-Ωø∫!æ¿~íI¿q9>º˚´¿å<¿IB?æf⁄¿%À)¿0+{æ¿Ö≠»¿ù#å¿~yÖ?¬≤Î´¿[#ú¿E#∂?ƒÁŸ¿"«£¿ŸÀÂ>∆ß\Ë¿Y¥|¿Ñª@»Ê◊¿¿JP¿ÌÀ3@ à¡€d]¿∫kÿ?Ã\
+Ù¿çˇ£¿b˛B@ŒŸ7¡˛;ó¿d#y@–¢?ÿ¿H1¥¿WÌ]@“îÿ¡’K¿¿-]@‘≠¡º⁄¥¿{W @÷‹π?@+û3 –B∞ÿF¯?br¿æû|K?⁄ÚëöøJ¿‹hﬂø‹j∫•øÛèè¿0Q¿         12     ó°¢=    ÷™®º@—¿¶%!¿
+yt≥@‹Ó¿c“øø’Êè@à˘Á¿¡31ø∏ìb@v]…¿@ﬁÑø‚¶q@ﬂ≠¿Å›¿n:@™˝â¿“‡(¿¥—n@˘p¿és¿˛±ú@]:î¿ıyt¿ÇÉØ@≥Lò¿¬Tî¿á3Ñ@¨^¿,‘m¿◊*í@Ö	¿n+.¿$'ú@·“¿¸{è¿ .R@ÃøÌ…w¿"¿◊N@¸È|¿ªWò¿$n@GôT¿"÷ƒø&ÿp◊?*¯h¿–_ø(Ÿ•T@azI¿¨6]ø*¿˚@Ã¿}D ¿,]∆–?Zkü¿vLK¿.ÅÊË? Cπ¿;¨x¿0KÄ?¿áÜ¿‡g¿2´∂ï? ™¿OZ¿4Pæ#@ﬁàƒ¿T∫ø6)ªä@I| ¡	’Ô>8 Ÿ®@…U¡∫ZH?:®˚ @°∞¡e¨´Ω<√zœ@·ﬂ¡^Òúø>)¥È@FÖ#¡B` >@yV‰@¢C/¡»ï™?ByÆ¬@Õá+¡ ‚@DÚı£@*≥¡*˝¸?FΩ´ã@t‹¡dS/@H‘S«@;∫8¡π^@Jd˛Ù@_…A¡ÆW@LR2ˇ@L&=¡F˚?NÏoA(?¡XB ?PwÁ˙@,Z¡——Z@RbTA:£]¡ñ[R@TR_È@ÓË`¡\ß$@VkÌ@∫`¡›ÿå@XΩ4AmÏ9¡∫o{@Z ƒ@¡)¡™Âî@\≠N€@ü ¡/Nó@^>†§@æ∫!¡w0ó@`≈≈@ñ‹2¡Nÿ±@bFß£@•I¡+]@d@N¶@IêQ¡∞©ç@f±T•@‘U¡õÇ+@h∫ÅÑ@”°A¡.Y@jG	AéU*¡“Ô~øl[PA°∑;¡9ÚønN%A‘‘¡L®øp≥£˘@.¡yë¿rƒºJ@¸â˘¿[¿¢?t!L@ﬁ∫€¿*s@v[â@Ñ÷¿+ K@x2@o?Ä˜Ó¿÷£@@zÚ©v?yG¡@|u@¢	¡∞
+è?~^Ü¯?ºP¡û¬>ÄÓËÌ=G±¡u-Í?ÇB∆VæÊÂ¿êw@Ñ¬áGæ#c ¿sÛñ@Üjı@∞’æ¿V}@àB∞Ç@?v»¿Qô@ä$¯È@Ñ±’¿rc¿åœÌÏ@Àﬂ≥¿œËê¿éf;Ì@Á¡û^z¿ê%vAÂ’¿ã¢#¿í<ü@{±¿≥4¿î            ñ_W∆æ˜—øh≠cøò(ˇ-øˇÒÆ? pÙ∞ö˛ïÒøU≠ª?~º=æú ≥øÙó-ø∆ã£?û‚∞ÃøÀ?.ø&vß?† $¥ΩNzæÈÃ@¢¯æ[ß¿˝û?§æ§ùøö_¿7A>¶ªNøyÿû¿õ¯å>®M ª∞3•¿z?™Á¿∏Ò∂¿B?¨¿≠¿<™‹¿t)h?Æ⁄ßA¿¬√ö¿Ë«j?∞ö¬*¿O@d¿=%?≤ß$X¿
+œ(¿êw?¥/Åä¿z&ß¿ÈÁ∫?∂ù°¿Ó ë¿)JÅ?∏{@ì¿mÚ«¿Hvô?∫2Çë¿Õ*¢¿¯=@º¨è¿ÙXÄ¿–O@æ`@≤¿°+¨¿ÆÜI@¿§L^¿⁄èπ¿{|s@¬ô©h¿…±¿ø_õ@ƒå#!¿ˆ»¨¿+i^@∆t⁄f¿7Í¿&i@»ã€ë¿&ËÛ¿e¿Ç@ ˝Lc¿Äl¯¿8)@Ã= ¿Çh˛¿6üè@ŒÙÛ*¿r¡!ú@–Dá¿∞&Á¿Ó-©@“òZ•øyõ˛¿k@‘^ìøﬂ¡òT?@÷(é∫? ´≤Äò2ÿÜû˜?Ω€
+ø K4?⁄o©•øbeB¿~÷Lø‹wA…æÿ"¨¿	@&ø         13     ◊ã=    ÷c@˙IÍ¿Xøï¿
+XÄ@Ï⁄˝¿`[a¿\Z_@íÎÚ¿j¿Z!!@√-”¿+ñ¿ÉÈ@kø¿4rS¿;ÄÖ?Iú¿ÿZ¿púä?S#í¿åNù¿∞;˝?tm±¿,Å∞¿5D@r
+∞¿˛ Œ¿Ä•Ã?îöJ¿⁄Ô®¿u)@§í<¿_∆°¿Ç∆?Ï“<¿˛ ¿ @ôà?††¿ïî¿"OÄ|=;˜ï¿`©¿$Ñ¢¨?\tp¿è¿&≤"§?L’Ç¿6p±ø(`í@QÚZ¿!](¿*\√'?0:¿ê˜¿,€•æﬁ2Ø¿.óB¿.¡öñæ¥°¿¿˚t¿0s	!ø9À√¿ów¿2)äøÔñ¿Jã?¿4∑B	@¸¿…¿Z›îø6„Ä@‡ÿ¡Øˆêø8Iùü@4#¡‘ûø:B¨@È˛¡Ó ¿<™¸õ@R¡D
+f¿>'∆@¬≠,¡∞!.¿@0ê‘@qˇ7¡*ÕøB`T @0¡çØæD›∞@Vl¡_ÏΩF∆#©@G¯¡fi?Hƒïﬁ@ºÉ>¡B4?JD£˚@§M¡7pæL˛Ú@ÙH¡=v√øN1˝@NIN¡lT¿Pº—ı@Pe¡1€(=R5⁄ı@ÓSi¡±Kç?T¥pAiΩm¡üxøV¥õ◊@¿~j¡¿ æXœΩA˛ÂH¡hÄÊºZ“X˙@⁄«2¡1]ﬁ?\"/Ê@
+)¡¥3@^R±A.ù=¡‘8@`qˆANE'¡7ØØ?bãª@™[J¡Œ(ª?dûπ£@ñcP¡™PA?f%û¶@8?¡?Ø @hí»@;≠U¡$?@j∂˙÷@Ê&5¡ˇQä¿l“9@2H¡çÂÜ¿nAÏ@#N#¡pû¿píw±@’˜3¡™§¿rt´a@XD˚¿øê*>tCÖ@l~⁄¿¯Øb?vü3k@b—¿€
+@x€˙*@|ˆË¿… 1@z„)@¥∞¡6ú@|rH @™›	¡õ<?~.@∂{¡HÑO>ÄÆE©?X.¡!…@Ç$@"èﬁ¿ö0Ö@Ñ,Y>@B„¬¿ßìò@ÜyTÇ@"—µ¿O-@à6˜û@úq«¿ö‹˜>äp˙É@∫J¯¿é…¿åì&g@£z‡¿XwÏ¿éñ◊}@)Í¡Æ©«¿êtô±@¯°Ù¿˛ﬂ√¿íø‘#@·ô ¿í¿î            ñ‘sBæ6„æÍ.xøò¿©Søò£?†C®Æö>9¿≥¥ö?œæú!ÿŒæAFvøfëê?ûïπøßBúø op?†€≈Àæp8Ïæ,î@¢ÃO>¯#¿Ÿø°?§áC,ø‹[z¿ì\?¶ñ«ÄºôÆ©¿ï+s?®LßÑ?‡ó´¿ûSù?™0€Pø≠E¿¿“i @¨p7ø$WÂ¿"õ@Æ"ﬂø˛ã•¿d!@∞Fˇ⁄ø∫}¿j?˚?≤‘8#¿ZFF¿vﬁ	@¥ *¿∆v∞¿T‡f@∂ºûh¿ëO¢¿8aY@∏f4¿ù ”¿Pi@∫—á¿~◊¢¿¨$†@ºõh¿πmÄ¿p≈£@æßﬂ9¿∏¡Æ¿`Û∑@¿èÑDøæ∞¿ä%¨@¬o–æ€ù¿◊ä∆@ƒíª<æN·´¿@Cè@∆Iß/ø4˙ﬁ¿î^º@»Ñ äøÉ-ﬂ¿Ÿ›@ ~øúø`¯¿∞|´@ÃWA?ÜÔ¿8{ø@Œå…+?“È¡Ú–œ@–ü≥?ﬁfŸ¿¨°—@“æO∏?hÛ˜¿Ï<ó@‘ÊÕá? ¡SùÇ@÷†¢π?∏h6≥∆{u1ÿﬁ\Ù?Ai%æ`?⁄JÿÖøn¿zêæ‹!=^∏¿∆ÀΩ         14     Wsw=    ÷@çAyˇøéø
+h˛ˇ@i∆¿Nøeø.sÊ@ÿH¿§ ”<‚Áˆ@˝∞]¿”§?âyAåD¿ ?«A`3X¿y˙4@f˙1Aç‘'¿
+j%@N!0AÂm¿åuü?—:AMh≥øÆéS?˘\GAhY¿à˘'@˙GAìhÅ¿äwﬂ?Ω‰TA>>-¿8q'@ ˆ∞HA9ª|¿”d@"ÎΩ1Aöô€øæM@$up Aôµú¿∏Õ9@&∞≠)A≥—¶¿	f@(æ)AiÁ†¿§Âu@*◊ÏA˙H¨¿àñ<@,”ÀA2⁄9¿ÏÄÉ@.:òA¨a¿|Vá@0AôpÎø⁄ÿÇ@2E{A(H¿◊û@4‘ZÂ@ ≠~¿<@6±º@$^¿Œâæ8¬}´@o©I¿¡¶ƒø:Væƒ@Ô÷¿—W¿<N4Ó@^V	¿‘è¿>L¿≥@Ç¿4òl¿@^â@˝¸¿!}¿B®,]@Ú:E¿¨*B¿Dø@WZ¿¸Æ‰øFŒj]@ÌoÄ¿ zâøH∑e@‡¥U¿«d¿JØÒ@∫ﬂ3¿@@†¿LúÒa@NÈ¿©F¢¿N÷<y@ }Úø^sæ¿Pqˇ£?≤ì‘øóØ¿R‹VÕ?îÁFøLØù¿Tú_>*ÃÚø ˜¨¿VÙQ≈?®Õø K—¿Xƒ™˝?:Wh¿›\∂¿Z6›À?>Øô¿¯(c¿\)à?ﬂπô¿>Ä¿^q‹@§j≠¿e≈Ñ¿` U∂?¬ˇ§¿;("¿b[£ê?ñπ$¿Ä¿(¿dZâ∆=*)¿+u=¿f⁄•?∆õøøsâ)¿h=áâ?Å$:¿\∆Àøj/)–@º;•ø`¯û¿lB\ı@í¨¿oKü¿n^„@"ù'æ≥öâ¿p¶”µ@´yxø¿3√¿r?òü@I#Ç¿”%1?t91ú@ñØ¿^√F?vˆ~Å@\”¬¿Úˇ⁄?xX˚P@Œ⁄™¿Ùæ%@zG(V@†¥|¿≠¯@|°'Ü@ƒÊR¿ˆu∆?~ß»Ö@ËÂ¿@º¿?Ä.@8#T¿êRE@Çó‚@-ﬁ¿¿ö‚d@ÑJ†#@iÁ¿Vàp@Ü—}@x;Â¿ [ﬁ?àd0≠@Èì√¿≈√=ä ’$AÃàø÷øåG(#A4Y◊ø,=¿é¨Ó9AB∏KøÉ\óøêx¯AË—˚<~˛øí3ÉA/N¿ºò1?î            ñlAπæyzøÇ2føòËì7øp¨? «Õ±ö‡©Ìø¬æ?
+nﬂ>úÀÓ˝æRZbø“zì?ûq∆ø#ÄÑøÑ≥c?†;¢æ|oƒæRÚ@¢r∏é>Ú"¿‡Ûö?§l&Xø 
+q¿Ü¯>¶ÊÒáΩ∫!°¿\ZÁ=®43Å?À>°¿PÓ†>™kDøDÜ¿¿ =É?¨Á∑àæü÷‚¿.W®?Æ ïÿøDû≠¿s1Á?∞Ûø^Ñ¿ˆ∂æ?≤TC&¿VT¿=B@¥”m¿·≤ƒ¿4@∂-ˆV¿–8≥¿òvE@∏‚ƒ'¿n‡‰¿.ª@∫d∏—øÚË∆¿fJÑ@ºU√¿Œs÷¿òbö@ætπTøVNﬁ¿ÖúÄ@¿…«¶øÌú¿º—ô@¬´J¿k¬è¿,ß@ƒ≈wÄø8±Ñ¿—pÅ@∆B[ñæÜü¿Díæ@» Zæˇ˘{¿‡«@ ¬'ønØ¿ˆk€@Ã<§w?ˆâ∏¿UÔ±@Œà4Q?2⁄⁄¿bp≠@–q“?∂ß∑¿>bÕ@“#‚?B®¿H_é@‘ûyÓ?/˚á¿4∂ã@÷ÙÇπ?@`B≥ Øl≤ÿ…êˆ?9Ãﬂæ[$G?⁄ùzôø®lR¿*›æ‹m‡Aæå™¿•lø         15     _√<=    ÷pÂ	AÆG¿†Ÿ“?
+∞`Ó@ﬁZ0¿d}?ÆbŒ@x†^¿6”?j+—@^˙{¿ =@Ç\ˆ@`Ìa¿äÄh@L AıÜr¿Æ°@nAíG¿ºâ§@◊ôABÃ ¿è[u@˛)AÆ|¿]ê_@Y+.Aõy¿≤®@8≤<A£˚R¿º†£@y0Aµâ¿^z…@ ~È/Ax8ò¿Êèì@"µÑAyñ¿Å±º@$´ëAX™¿¢å•@&ËµÎ@¡€∏¿Ur¢@(,LAR(¥¿¨Üç@*!æAı;∞¿mñ≈@,jïÊ@≥<T¿àπ√@.‚@r¿à¡@0fÛ@“^¿‰Ï„@2.Ú«@⁄»u¿Ñ¡@4lí∏@J>è¿ãÂ_@6™|©@8z¿h˘y?8˙%§@„ÿc¿Íææ:f
+≈@Ì67¿ûÅø<‰éË@eX¿∏ô®æ>P¡@˜k%¿§.¿@!ú@~—:¿p˙E¿Bléu@ÎÛb¿„Ä¿DT~@@nz¿æ7àøFÓYI@{ãç¿¬∞øH™)@Óxo¿sæR¿Jô•I@.ÕM¿òäî¿L◊êè@˚ -¿(Zå¿N¶t£@|∫¿y
+£¿Pêr@Û+¿Ã¨¿RYæ¨?(∂¿$}±¿TDô;@ΩÓËø^Ã»¿VÍ˚@rgöøßDò¿XÇ/M@ËÄ¿J’´¿ZπZ@•ùß¿îT¿\iJ@t∑¿å q¿^y@íx≥¿É¿`UY´?È&©¿¬‹v¿b+◊¨?1∆E¿kû0¿dFhÀ?û˜¿5Ó¿fNò`?îÄi¿Bû˘øhg˚
+?nX7¿Z˜\¿j@öÎ@˜‚Ïø&ŸP¿lµÊ@∆ÌËøÏï¿n_	A#¿‡4¿p®Ú@ë#øaã ¿rp8ä@/„î¿@¥›?tîå@“À¡¿êIﬂ?vˆ]@MçŸ¿·;@xπ€@*ƒ¿ú‚M@zî@´Có¿íkJ@|&iS@@ê¿õΩ@~YÎN@∏d:¿·/@Ä÷o–?K¸à¿o#t@Çvq‘?⁄o‡¿ÃÅ@ÑﬁDÏ?{j¡S*Ç@Ü:uf@
+¸¿q@à·˝£@á≤‘¿ò≈ú?ä8¯AÀƒøFQZ?åp70A3è¶ø‘ã„?é§A®†‘æ»´m>êÔ"A∞¿ÏQπæí%DA∆Ì3¿"≥>@î            ñ]Ùæã„’ætycøòP)5øb¨?ÄmZ3ör+ˆø∞ˆ∫?Èò˚=úÆ∂˜æ
+∂Zø√$ò?ûÇ∆øPwPøn©≥?†™K}Ωø∏Ïæ ö@¢(I©=™∏$¿ÇÇ?§>C°øpBn¿ˆí?¶Ã˝5ø •¿æ‡ˇ>®B¶>|F§¿ˆï?™íÍø†ÛΩ¿›ì?¨¶’¯øHó‰¿]Ñü?Æ>„¿>”£¿™Ûˇ?∞—π¿ûUt¿rÃ‹?≤¨F!¿•B8¿˙~@¥†"]¿◊u±¿"Ù>@∂.pÅ¿(ï¿…!N@∏o¿Ñ¿¯Ü»¿≤"@∫Ÿ1¿\$¬¿øgà@º*√c¿,sÃ¿˘[û@æ{’¿1êﬂ¿Rı{@¿{S˙ø¥ˆ°¿‡y¢@¬Ï%¿A‹ä¿r◊≤@ƒTÛõø}ﬁí¿Û√ç@∆ΩÕóøF∫∫¿≈@»˙IøAM£¿C6◊@ ¶Úø{¶»¿L°€@Ãı¬gæç4ﬁ¿N∂@Œ:ôIøÓ˘¿gz©@–ñ®°>°™Ê¿˙æ”@“#)2?ñ=Ã¿Ÿó@‘iïv?£ˇ¨¿jµò@÷®´π? ¬ö± Jñ≤ÿÈö¯?÷M¡æ3K?⁄…n‰øU¿`öæ‹æ•úæ∫RÆ¿ ≠æ         16     ´⁄=    ÷ÍAâ£í¿„∏?
+âÒË@Ùë¿ÕÄ(?¬@CÎ£¿«~É??°¿@[eº¿Ù@"Ê@∏¢¿¿Óá;@–UÎ@dô”¿hä@”Aêp…¿∑Wï@˜ªAò`±¿ì›b@ˇ£"A„Ïù¿]*a@À»A?Ò¿ê ñ@ëKAæ§¡DÊs@®[,AóIÁ¿l∆ì@ ‚≥A†%¡∂≥@"˚ZA‘Å∂¿®≤@$p„›@{e¡_ä@&^:·@3]¡‰Î´@(WÕª@4¡¥ﬂÇ@*miÒ@X
+¡–2g@,ﬁÃ@.«∫¿§ı¶@.mŸ–@òò¿2©@0X”@∑∞≈¿¨«@2p´@p¢¡¿Œxû@4»¢@´≥«¿∞$%@6úDù@	≤ù¿/{j>8xîü@sµÑ¿˙Ámø:Ùõ∆@™ c¿»≥§ø<õyÈ@Ût¿Nóø>l9À@‡ï-¿’¨¿@⁄$¶@4º!¿û√I¿BÈê~@.ÒH¿ø¯5¿DÜw@hÈ¿œLﬂøFp@:@∑9è¿6∂ƒøH«):@M.¿˙›t¿J’}h@^ö“øÄôî¿LûE°@¢≈‚ø· â¿N÷	π@‚[ôø*‚î¿P@ËU@œæ¨˙è¿R2Î|@we‚>0-¶¿Tﬁya@CÛ4>¿$^¿VKò@„8>™Vó¿X£c@nÈø∞G∑¿Z≈b @º¬y¿ó¿\4oR@¬•å¿dÎ©¿^á?	@S@ó¿ãπÇ¿`+◊?l¬b¿∏™¿bö¢ÿ?ó⁄¿4-C¿dBnò?Ì#E¿º(¿f¢?n?˙/Ÿø:>i¿h¿@ˆT øëã¿jéÿ˙@êYÔø∫˚3¿lA)Aﬁÿùø‡˜≈ønÆ%Ú@Chjø4{v¿p∫ãA»≠3¿‰”B¿r"jk@ñs±¿z"?tìP@^ÿ⁄¿ıiì>vns@BsÏ¿Ói?x‡B≤?Pÿ”¿ ûÁ?z∫π„?í^™¿¿Ï
+@|Â∂<@„]ö¿ﬂ®Ã?~O@‡^t¿¶]Û?ÄBú?¡ûñ¿ÃÚ6@Ç:fl>pbË¿ÙA@Ñ‘Ÿ#æT¡_·ˇ?Ü÷ﬂÎ?˜Ç¡W,?àov@7Ô¿>{πæäÎwA%Ql¿›mä?åU-Aÿ˚v¿pÑ
+@é£_Aif¿¿v?êÃô"A5p¿/?´æí◊FA¨¿ÓQ&@î            ñÍúäæıóˇærenøòJføÄ—≤?¿æ•2öÕµÂøK√?≈Jôæúﬂø!d]ø<Yí?ûaq—øùm3øú ù?†bNæV@&øU
+@¢ÚÑæ;)¿úÁm?§¬Ñ∫øÚàR¿Œeîæ¶°„¶ø>(ô¿¥ø®µ*’æÇ¶¿œ+™Ω™†p ¿Ù¥Æ¿∂¡'=¨Â”0¿-X‘¿ÑfæÆ`%U¿tEè¿^›Î>∞97¿Æ>O¿]Ü>≤Úv^¿v¿ÚÙ?¥»ì¿d∑ò¿*˙ã?∂πÀ´¿•Å¿2E?∏ õ¿ä™π¿C€P?∫[ê¿£Fë¿ò>&@ºúóê¿3ö]¿â˝0@æ5Ã≠¿gyõ¿lE@¿‘ûQ¿Ÿ6£¿tãU@¬*”[¿π”ñ¿ˇã@ƒt¿Gië¿⁄Y9@∆‚@¿t”¿∆cY@»òEr¿&¢‰¿5<|@ ˛kD¿Å·¿dë@ÃD “ø=·¿¿Œ~@Œ™«øÇ-¡–v|@–„ÿøWô◊¿„À†@“∞ø”æ‘=“¿tW@‘Å‚ä=«π¿h∂r@÷uı∏?`u2º"¥ÿsÁ?	M ø™†L?⁄ÜbßøàŸ/¿~úø‹K0úøUû¿N|“ø          17     e…=    ÷ˆpAˇ’:¿˙:âæ
+ÊRA4üM¿,ºø¨kË@pTx¿!lü>^ˆ@\mà¿‹À?øA*íz¿à¯?¶*A%gÖ¿Ì„O@y1AT—e¿ûë>@¢º0A™0G¿ŒÀ?öW=AQ[-¿¬óå?ë£DA*åë¿^¿A@zêSAÅ¿"O1@ñ,FA}Zü¿a«Ä@ tCA≤˝¨¿}@"©~4AtË-¿ ÷f@$ÈA‰∂¿˙7]@&Üé!AGö»¿	}*@(nS Aöæ¿ìRé@*R	AÒÉ¬¿Ùj@,±”Avy_¿•ûå@.Ú2A§f¿l ™@0Âˆˇ@çÅ¿Më@2awA£@¿».á@4&ı„@[Ûò¿U/@6&íæ@Z”Ü¿)™†Ω82Å≠@òu¿ Å©ø:Ä≈«@ZG¿G¿<'
+Ú@Õ+<¿xÜÎø>.é∑@_,¿1¨Z¿@Ã˘ç@T¢C¿=q¿Bö3h@p±o¿b7¿DﬂÚÇ@É˛Ñ¿>˙ÃøFÑ\[@èdì¿¡`øH‹5@ìMw¿àËX¿J”@πÚT¿çtö¿L$[n@¿3¿„Ìú¿N÷Ó~@ÜÄ¿´©∞¿P˚8—?Û¿Ëß¿Rî%Û?ıfìøItï¿T?9Ø
+¿pM°¿VN¶?(ïÎøBW…¿Xùˇ@óÖ¿z7∞¿ZnÛ?∫æ´¿åWS¿\>≥Ï?:øπ¿ñ¿^¥Ö]?Ü{∞¿~g¿`LÕ'@ä_Ω¿
+ßz¿b•ñ? ]F¿¸-$¿dÕ∏p>ù>J¿∞cG¿f ë∏?Ú¿∑∞¿hD4ã?Ræb¿¨l»øjà\‘@•T›ø')í¿lØ+ˆ@ºÒ(¿∆oú¿nÚÊÌ@ícSø|dr¿pòÕ∫@K£ûøÜ,µ¿rE≈£@lù¿#\?t§¢@‡ ¿B¯e?v°[Ü@¨s›¿ÜÀÁ?x:X@Ãq«¿8-@zß˚^@≠∆ö¿6«*@|#2å@(2Ü¿ÜŸË?~ößç@Í˙F¿ÕÊ?ÄÜj;@
+ÔÜ¿W@ÇÓ@5ﬂ¿æü_@Ñ	•@ÿ¡:EZ@Ü¡PÇ@d ¡∞XÁ?à ï∏@q§Ÿ¿.§i>ä¿v(A£¿|`≠øåN$A{-¿râ(¿é/6=AzGˇøBQ?øêŸ‘AÌ\fø0
+“øíÏCAÖyR¿MÅ?î            ñF±™æ$µøîÃZøò∂ˇæÜ⁄∑? Ç0öêœÿø¡‹⁄?ÏÍ>úΩëøåN)ø
+Ô•?ûŸÃøËÎ0ø(ıß?†%æ¿+º51@¢§#>ÄY¿¥é«?§›“PøU◊a¿M?¶Íö˚;NWö¿cL?®*¨k?èò¿˘1ö?™^œÉø»ñ∑¿3¯û?¨Ï¯Zøò‹›¿Ê!≤?Æ$‚ ¿◊°¿àÁË?∞È˙¿C>r¿~I®?≤%ê<¿r5>¿‰2’?¥lR9¿7±¿≤g8@∂Y©|¿î	´¿<Ö*@∏I08¿È=‘¿∆Z8@∫ÿ¿'¿9û¿ãà@ºru?¿>±z¿©iÜ@æ60S¿‹ô≠¿çü@¿‡
+ïø	Âû¿ºó@¬p¬ïø9ç¿1∂@ƒiø≠é¿ƒÄ@∆.DøÛÕ¿∆◊ú@»:K∂ø‘>€¿_µ@ Ä’møD‡¿/M@Ãˆ1?º+’¿ÄÆ™@Œwxa?Óv˜¿æØ@–oœX?¨ú¬¿M—«@“Ìã⁄?[m«¿¥ã@‘Ô!˘?~0®¿Ôå@÷`π? ã≥≤ÄkE3ÿHJˆ?j…Ω¬éc?⁄ T{ø~9R¿‘≥Îæ‹R±>ÎÖ¶¿ä˚«æ         "18     9¥ò=    ÷y‹î@ù° >Bµ¿
+0{b@¥ø†∫•¿-òm@Ú’ÀøjFà¿8†@ö4¸ø°⁄v¿¡ƒ@P√•ø&Aä¿G⁄Ú@®wØø8⁄|¿®AA|‚æ~‰ü¿~å„@ÿ∂√>‚7∞¿XÜÂ@ÖoÅ? •…¿jãA–~ÉøÊÚƒ¿‰ÃA∂€ø;	∂¿ÄNAÍó∂øhtﬁ¿ ¸A}%úæ8Î‘¿"ªcA"gà>Ûäë¿$NõA<µ2¿ñsv¿&ö#Ù@ÙW¿∫‡E¿(HvA~ÅO¿ˆÌö¿*xëA{R4¿0-e¿,Æ˜@≤˚#øñÊ&¿.ñAÃT8ø⁄¿0xË@íöøR„Áø2d[Ó@Uø–>(Ã#¿4]z•@.¿˙ÚD¿6¢ø$@Ö˘¿bÚr¿8`R¢?£¯øÀzÜ¿:Z≤ï?‹«tø%y¶¿<ò_@¬´fæÌ,≥¿>NEΩΩl∏ø.hµ¿@œuúøB°øp•¿Bõ∂çø ¿F€Ö¿D—≈>´#¿≈∫i¿Fﬁk>9™T¿‡“8¿H„¿j"(¿m¿JnjX¿‘‚øFyñ¿Lu!¿©æçøá
+≥¿NÌÚ5¿eÒ‡æñ÷»¿P√*ã¿D|Nø÷≈Ü¿RÃF£¿W.¶ø{)f¿T´ ú¿õñvæ–èû¿Vq¿€kΩêFj¿X√±x¿T—)¿Zè©¿ZˆÍ,¿∫µÑ¿Ór¿\2œ¿ìë¿)>¿^_o¿NÑå¿Çc¿`≤V¿x#å¿>ô¿bﬁì5¿j°¿ät¿d£P¿ÿŒ7¿8B≈øf¡Øw¿5¿=I˙øh~.¿Ùôø» ¿jÌêæ’∫?ﬂ¿lLì”øè£3?RÏ¿nâ`D?ádá>ô◊¸¿pÙ≈ò>Œﬂ?@ZÃ¿r{//@ÊZ¿É+;¿tñß3@ÚÊï¿b9_¿v^;@J∫¿¬l+¿xµ^>@ÊZ∂¿†ö•øzu.A@÷±ç¿ng:ø|T :@òÂR¿P¥≈ø~	Ÿ9@A∏¿IrÉøÄıñD@PNÜ¿`¢©>Çpö?@ªﬁ¿ç	øÑC@⁄¢ ¡ô]çøÜı„6@ÓÙ◊¿ÌÒO¿àA‰'@$ú¿17ë¿ä1oí@V[∫?fŸŸ¿å§V∫@ÍH@I;Ë¿égƒh@…Æ@‚´…¿êVPf@ àa?|Ûı¿íﬁØΩ@íNmæ∆]¶¿î            ñJC®æ∏v	ø›cøòmøQ†≥?Ù ≠≤ö∆¨„øÿœ?¸:æú˘øÌáBøÌô?ûö˙Õø˛4Úæ_°≤?†Õ≤KΩÿ«æÖÔ@¢ûæ§Œ#¿Ó?Ä?§ÑV‰øñ/h¿áïÖ?¶G8’øﬁ.ò¿2 d;®√ løH=ì¿RGø™ B§ø(ø¿gI?¨üõÉøÇL„¿‘∞…>Æ+√ø6µ∂¿7f@∞ÖÛøº˜ç¿@≤S, ¿ÈØ|¿7∆Z@¥&ÿ°ø
+È‘¿¶J@∂Ó˜¿-u–¿U{w@∏)[£ø'.ı¿Zù0@∫`Ωr=zK—¿Q\{@ºvÿXπ ¥¿	™ê@æ•ﬂ=zÍ¿Ò6ñ@¿du∞?ç⁄”¿@˝I@¬¯Ë@ÃÀ¿:D{@ƒbÎ∏?Ñ∑¿8Õ!@∆:∑‘?\⁄˝¿O‚@»ä –?º¡ÉÔG@ ¸'r?,Ò¡:UÕ?ÃøùD@±k˚¿/ÔÊ?Œ™µ_@ˆ¡¡÷-∏?–˚ûm@2ÙÚ¿⁄)@“§I@ ä⁄¿PÏD?‘'~V@kˆº¿´÷ç?÷8Qπ?ÑÊü30|À1ÿvÎ¯?ï®æ∫ŒP?⁄¨∏.¿zôF¿ ef?‹d§)¿'õ¿%Êæ        ﬁwv”IÕVÉÚOb¨Gæ  ﬁwv”IÕVÉÚOb¨Gæ

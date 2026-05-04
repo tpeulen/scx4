@@ -1,8 +1,5 @@
-data_atto655_template
+data_atto655
 _cgdye_template.name atto655
-#
-# Features: ring_core (md_fixed), linker, bottom, middle, top (regions)
-# ring_core is fixed during MD, regions are for visualization/analysis
 #
 loop_
 _cgdye_feature.feature_id
@@ -10,115 +7,74 @@ _cgdye_feature.feature_type
 _cgdye_feature.rb
 _cgdye_feature.md_fixed
 _cgdye_feature.region_color
-ring_core  dof   NO  YES  .
-linker     region NO  NO   "#e07b39"
-bottom     region NO  NO   "#b84fd8"
-middle     region NO  NO   "#5bc46a"
-top        region NO  NO   "#3b9de0"
+ring_core dof NO NO '.'
 #
-# Ring core atoms (md_fixed during MD)
 #
 loop_
 _cgdye_feature_atom.feature_id
 _cgdye_feature_atom.atom_name
 _cgdye_feature_atom.occurrence
-ring_core C7  1
-ring_core C8  1
-ring_core C9  1
+ring_core C28 1
+ring_core C27 1
+ring_core C26 1
+ring_core C3 1
+ring_core N1 1
+ring_core C29 1
+ring_core C4 1
+ring_core C5 1
+ring_core C6 1
+ring_core C25 1
+ring_core N2 1
+ring_core C7 1
+ring_core C8 1
+ring_core O1 1
+ring_core C9 1
 ring_core C10 1
 ring_core C11 1
 ring_core C12 1
 ring_core C13 1
-ring_core C1  1
-ring_core C2  1
-ring_core C3  1
-ring_core C4  1
-ring_core C5  1
-ring_core C6  1
-ring_core O1  1
-ring_core N1  1
-ring_core N2  1
+ring_core C14 1
+ring_core C15 1
+ring_core N3 1
 #
-# Linker region atoms
-#
-loop_
-_cgdye_feature_atom.feature_id
-_cgdye_feature_atom.atom_name
-_cgdye_feature_atom.occurrence
-linker C14 1
-linker C15 1
-linker C16 1
-linker C17 1
-linker C18 1
-linker C19 1
-linker C22 1
-linker C23 1
-linker N3  1
-linker O2  1
-linker O3  2
-#
-# Top region atoms (sulfone group)
-#
-loop_
-_cgdye_feature_atom.feature_id
-_cgdye_feature_atom.atom_name
-_cgdye_feature_atom.occurrence
-top S1   1
-top O3   1
-top O4   1
-top O5   1
-top C24  1
-#
-# Middle region atoms (rhodamine core)
-#
-loop_
-_cgdye_feature_atom.feature_id
-_cgdye_feature_atom.atom_name
-_cgdye_feature_atom.occurrence
-middle N2  1
-middle C7  1
-middle C8  1
-middle O1  1
-middle C9  1
-middle C10 1
-middle C11 1
-middle C12 1
-middle C13 1
-#
-# Bottom region atoms (another part of rhodamine)
-#
-loop_
-_cgdye_feature_atom.feature_id
-_cgdye_feature_atom.atom_name
-_cgdye_feature_atom.occurrence
-bottom N1  1
-bottom C1  1
-bottom C2  1
-bottom C3  1
-bottom C4  1
-bottom C5  1
-bottom C6  1
-bottom C25 1
-bottom C26 1
-bottom C27 1
-bottom C28 1
-bottom C29 1
-#
-# Impropers: ring centers for ring_core
 #
 loop_
 _cgdye_improper.center_atom
 _cgdye_improper.type
-C7  ring
-C8  ring
-C9  ring
+C28 ring
+C27 ring
+C26 ring
+C3 ring
+N1 ring
+C29 ring
+C4 ring
+C5 ring
+C6 ring
+C25 ring
+N2 ring
+C7 ring
+C8 ring
+O1 ring
+C9 ring
 C10 ring
 C11 ring
 C12 ring
 C13 ring
-C1  ring
-C2  ring
-C3  ring
-C4  ring
-C5  ring
-C6  ring
+C14 ring
+C15 ring
+N3 ring
+C26 pi
+C3 pi
+N1 pi
+C5 pi
+C6 pi
+C7 pi
+C8 pi
+C10 pi
+C11 pi
+C13 pi
+N3 pi
+C19 pi
+S1 flat
+S1 orient
+#
