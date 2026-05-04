@@ -6,9 +6,9 @@ feature definitions and improper centers.
 
 Usage:
     python -m cgdye.topology.builder \\
-        --component name=CX4,mol2=inputs/structures/cx4.mol2,template=cgdye/templates/cx4.template.cif,role=fixed \\
-        --component name=atto655,mol2=inputs/structures/atto655.mol2,template=cgdye/templates/atto655.template.cif,role=mobile \\
-        --output-cif output/systems/cx4_atto655.system.cif
+        --component name=hgbp1,mol2=inputs/structures/1DG3.mol2,role=fixed \\
+        --component name=alexa488,mol2=inputs/structures/alexa488_r48.mol2,role=mobile \\
+        --output-cif output/systems/hgbp1_alexa488.system.cif
 """
 
 import math
@@ -174,6 +174,42 @@ def find_cycles(graph, max_len=7):
     for s in nodes:
         dfs(s, s, {s}, [s])
     return cycles
+
+
+def _component_without_edge(graph, start, block_u, block_v):
+    from collections import deque
+    q = deque([start])
+    seen = {start}
+    while q:
+        u = q.popleft()
+        for nb in graph[u]:
+            if (u == block_u and nb == block_v) or (u == block_v and nb == block_u):
+                continue
+            if nb not in seen:
+                seen.add(nb)
+                q.append(nb)
+    return seen
+
+
+def _directed_bond_with_anchor(a, b, graph, anchor_idx):
+    comp_b = _component_without_edge(graph, b, a, b)
+    if anchor_idx not in comp_b:
+        return a, b, comp_b
+    comp_a = _component_without_edge(graph, a, a, b)
+    if anchor_idx not in comp_a:
+        return b, a, comp_a
+    return None, None, None
+
+
+def _directed_angle_with_anchor(a, b, c, graph, anchor_idx):
+    # For angle a-b-c, we rotate the part starting at c around axis at b.
+    comp_c = _component_without_edge(graph, c, b, c)
+    if anchor_idx not in comp_c:
+        return b, c, comp_c
+    comp_a = _component_without_edge(graph, a, a, b)
+    if anchor_idx not in comp_a:
+        return b, a, comp_a
+    return None, None, None
 
 
 def ring_atoms_from_graph(graph, serial_to_atom, ring_sizes=(5, 6, 7)):
@@ -678,6 +714,39 @@ def main(
 
     fixed_groups = [f"{c['name']}_all" for c in fixed_comps]
 
+    probes = []
+    labeling_sites = []
+    
+    for i, c in enumerate(parsed_components, start=1):
+        if c["role"] == "mobile":
+            probes.append({
+                "id": len(probes) + 1,
+                "name": c["name"],
+                "origin": "extrinsic",
+                "link_type": "covalent"
+            })
+        elif c["role"] == "fixed":
+            # For fixed components (proteins), we might want to record specific residues
+            # as potential labeling sites. For now, let's assume if it's 'fixed' and
+            # we know the residue (from previous steps/context), we add it.
+            # Since this builder is general, we might need to pass labeling info via CLI.
+            pass
+
+    from .dye import CHARMM36_LJ
+    lj_types = {}
+    all_elements = set()
+    for s in sites:
+        ename = _element_from_atom_name(s["atom_name"])
+        all_elements.add(ename)
+    
+    for elem in sorted(all_elements):
+        params = CHARMM36_LJ.get(elem, CHARMM36_LJ["C"])
+        lj_types[f"LJ_{elem}"] = {
+            "element": elem,
+            "rmin_half": params["rmin_half"],
+            "epsilon": params["epsilon"],
+        }
+
     out_dir = os.path.dirname(os.path.abspath(output_cif))
     system = {
         "name": system_name,
@@ -688,6 +757,8 @@ def main(
             }
             for c in parsed_components
         },
+        "probes": probes,
+        "labeling_sites": labeling_sites,
         "sites": sites,
         "groups": groups,
         "rb_groups": rb_groups,
@@ -730,6 +801,7 @@ def main(
         "dihedrals": dihedrals,
         "impropers": impropers,
         "nonbonded": {"enabled": True, "k": nonbonded_k, "cutoff_A": nonbonded_cutoff},
+        "lj_types": lj_types,
         "sampling": {
             "n_steps": n_steps,
             "write_every": write_every,
